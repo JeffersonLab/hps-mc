@@ -29,6 +29,12 @@ foreach (egs_program_source ${egs_program_sources})
   add_custom_command(OUTPUT ${CMAKE_BINARY_DIR}/egs5/config/${egs_program}.exe PRE_BUILD 
           COMMAND src/build.sh ARGS ${egs_program} WORKING_DIRECTORY ${CMAKE_BINARY_DIR}/egs5/config)
   add_custom_target(${egs_program}_build ALL DEPENDS ${CMAKE_BINARY_DIR}/egs5/config/${egs_program}.exe)
+  add_dependencies(${egs_program}_build stdhep_lib_build)
+  # build.sh uses the same temporary files for every program, so build them one at a time
+  if (previous_egs_program)
+    add_dependencies(${egs_program}_build ${previous_egs_program}_build)
+  endif()
+  set(previous_egs_program ${egs_program})
   add_dependencies(egs5 ${egs_program}_build)
   install(FILES ${CMAKE_BINARY_DIR}/egs5/config/${egs_program}.exe DESTINATION bin RENAME egs5_${egs_program}
           PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE GROUP_READ GROUP_EXECUTE WORLD_READ WORLD_EXECUTE)
