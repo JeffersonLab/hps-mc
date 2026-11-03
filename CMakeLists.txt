@@ -27,9 +27,18 @@ set(PYTHON ${Python3_EXECUTABLE})
 #find_package(Python2 COMPONENTS Interpreter REQUIRED)
 #message(STATUS "Python2 executable found at: ${Python2_EXECUTABLE}")
 
-# Find ROOT -- needed to populate @ROOTSYS@ in the JLab environment scripts
-find_package(ROOT REQUIRED)
-message(STATUS "ROOTSYS is set to: ${ROOTSYS}")
+# Find ROOT -- needed to populate @ROOTSYS@ in the JLab environment scripts.
+# Optional: hps-mc itself does not need ROOT to build.
+find_package(ROOT QUIET)
+if(ROOT_FOUND)
+    # ROOT's cmake config sets ROOT_BINDIR but not ROOTSYS (checked 6.30 to 6.43); ROOTSYS is the dir above bin/.
+    if(NOT ROOTSYS)
+        get_filename_component(ROOTSYS "${ROOT_BINDIR}/.." REALPATH)
+    endif()
+    message(STATUS "ROOTSYS is set to: ${ROOTSYS}")
+else()
+    message(STATUS "ROOT not found: @ROOTSYS@ in bin/jlab-env.csh will be empty")
+endif()
 
 # Check for Fortran compiler
 find_program(GFORTRAN gfortran REQUIRED)
