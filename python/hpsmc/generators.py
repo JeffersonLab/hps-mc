@@ -239,6 +239,8 @@ class MG(EventGenerator):
         self.mchi = None
         ## difference between dark fermion masses when running idm
         self.dmchi = None
+        ## optional dict of run card parameters to override, e.g. {"mmll": 0.2, "mmllmax": 0.3}
+        self.run_card_overrides = None
 
         if 'event_types' in kwargs:
             ## event types: weighted or unweighted
@@ -275,9 +277,10 @@ class MG(EventGenerator):
         """!
         Return optional parameters.
 
-        Optional parameters are: **seed**, **param_card**, **apmass**, **map**, **mpid**, **mrhod**, **Map**, **mchi**, **dmchi**
+        Optional parameters are: **seed**, **param_card**, **apmass**, **map**, **mpid**, **mrhod**, **Map**, **mchi**, **dmchi**,
+        **run_card_overrides**
         """
-        return ['seed', 'param_card', 'apmass', 'map', 'mpid', 'mrhod', 'Map', 'mchi', 'dmchi']
+        return ['seed', 'param_card', 'apmass', 'map', 'mpid', 'mrhod', 'Map', 'mchi', 'dmchi', 'run_card_overrides']
 
     # def required_config(self):
     #    return ['madgraph_dir']
@@ -298,8 +301,38 @@ class MG(EventGenerator):
                 self.logger.debug("Setting seed=%d in run card" % self.seed)
                 data[i] = " " + str(self.seed) + " = iseed   ! rnd seed (0=assigned automatically=default))" + '\n'
 
+        if self.run_card_overrides:
+            self.apply_run_card_overrides(data, self.run_card_overrides)
+
         with open(run_card, 'w') as cardout:
             cardout.writelines(data)
+
+    def apply_run_card_overrides(self, data, overrides):
+        """! Override values of existing run card parameters in place.
+
+        Lines have the form 'value = name ! comment'. Only parameters already present
+        in the run card can be overridden; an unknown name raises an exception so that
+        a typo cannot silently leave a cut unset.
+
+        @param data       list of run card lines (modified in place)
+        @param overrides  dict of parameter name -> new value
+        """
+        for name, value in overrides.items():
+            found = False
+            for i in range(0, len(data)):
+                line = data[i]
+                if line.lstrip().startswith('#') or '=' not in line:
+                    continue
+                lhs, rhs = line.split('=', 1)
+                card_name = rhs.split('!')[0].split('#')[0].strip()
+                if card_name.lower() != name.lower():
+                    continue
+                comment = rhs[len(rhs.split('!')[0]):] if '!' in rhs else '\n'
+                data[i] = " %s = %s %s" % (value, card_name, comment.rstrip('\n')) + '\n'
+                self.logger.info("Run card override: %s = %s" % (card_name, value))
+                found = True
+            if not found:
+                raise Exception("Run card override '%s' not found in run card '%s'" % (name, self.run_card))
 
     def make_param_card(self, param_card):
         """! Make parameter card."""
