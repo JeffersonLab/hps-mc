@@ -120,10 +120,13 @@ class SLIC(Component):
         """!
         Return list of optional parameters.
 
-        Optional parameters are: **nevents**, **macros**, **run_number**
+        Optional parameters are: **seed**, **nevents**, **macros**, **run_number**,
+        **disable_particle_table**
+
+        The job seed is passed to SLIC as its random seed (-d); without it every job used seed 1.
         @return  list of optional parameters
         """
-        return ["nevents", "macros", "run_number", "disable_particle_table"]
+        return ["seed", "nevents", "macros", "run_number", "disable_particle_table"]
 
     def required_parameters(self):
         """!

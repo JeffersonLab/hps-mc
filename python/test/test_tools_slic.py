@@ -22,7 +22,13 @@ class TestSLIC(unittest.TestCase):
 
     def test_optional_params(self):
         slic = SLIC()
-        self.assertEqual(slic.optional_parameters(), ['nevents', 'macros', 'run_number'])
+        self.assertEqual(slic.optional_parameters(), ['seed', 'nevents', 'macros', 'run_number', 'disable_particle_table'])
+
+    def test_seed_from_job_params(self):
+        # the job seed must reach SLIC (-d), otherwise every job runs Geant4 with seed 1
+        slic = SLIC()
+        slic.set_parameters({'detector': 'det', 'seed': 1234})
+        self.assertEqual(slic.seed, 1234)
 
     def test_required_params(self):
         slic = SLIC()
