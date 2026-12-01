@@ -8,7 +8,7 @@
     "run_number": {{ run_number }},
     "seed": {{ 8736451 + job_id }},
 {%- if mass_slice[1] > 0 or mass_slice[2] > 0 %}
-    "run_card_overrides": {"mmll": {{ mass_slice[1] }}, "mmllmax": {{ mass_slice[2] }}},
+    "run_card_overrides": {"mmaxeemin": {{ mass_slice[1] }}, "mmaxeemax": {{ mass_slice[2] }}},
 {%- endif %}
     "output_files": {
         "RAD_unweighted_events.lhe.gz": "lhe/rad_{{ run_params }}_{{ mass_slice[0] }}_{{ job_id }}.lhe.gz",

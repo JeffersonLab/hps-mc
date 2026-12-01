@@ -147,6 +147,9 @@
  100.0 = mmeemax       ! max invariant mass for l+l- pair
  0.01 = thetaratiomin   ! min ratio of abs(theta_e+/theta_e-)
  100.0 = thetaratiomax ! max ratio of abs(theta_e+/theta_e-)
+ 0.0 = mmaxeemin      ! min of max e+e- pair mass over both pairings (slicing)
+ -1.0 = mmaxeemax     ! max of max e+e- pair mass over both pairings, -1 = no limit (slicing)
+ 0.0 = esummaxmin     ! min of max e+e- pair energy sum over both pairings (slicing)
 #*******************                                                 
 # Standard Cuts
 #*******************                                                 

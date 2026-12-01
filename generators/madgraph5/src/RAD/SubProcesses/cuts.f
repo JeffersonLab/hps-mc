@@ -60,6 +60,9 @@ C
       logical tripass,pairpass,passlp,passonelm
       !Real*8 efRatVal
       integer nlppass,nlmpass,jpasslp,jpasslm(2),kk
+      ! slicing cuts over both e+ pairings
+      integer jslp, nslm, jslm(nexternal)
+      real*8 mmaxee, esummax, pa, pb, m2
 
       character*20 formstr
 C
@@ -482,6 +485,46 @@ c...  Check: were inclusive criteria satisfied?
       if(.not.pairpass) then
        passcuts=.false.
        return
+      endif
+
+c...  Slicing cuts over both e+ pairings: with the e- and with the mu-,
+c...  which stands in for the recoil electron. Leptons are treated as
+c...  massless so the mu- mass does not bias the recoil pairing:
+c...    mmaxeemin < max(m(e+e-), m(e+mu-)) < mmaxeemax (if >= 0)
+c...    max(E(e+)+E(e-), E(e+)+E(mu-)) > esummaxmin
+      if(mmaxeemin.gt.0d0 .or. mmaxeemax.ge.0d0 .or.
+     &   esummaxmin.gt.0d0) then
+        jslp=0
+        nslm=0
+        do i=nincoming+1,nexternal
+          if(is_a_lp(i)) jslp=i
+          if(is_a_l(i) .and. .not.is_a_lp(i)) then
+            nslm=nslm+1
+            jslm(nslm)=i
+          endif
+        enddo
+        mmaxee=0d0
+        esummax=0d0
+        pa=dsqrt(p(1,jslp)**2+p(2,jslp)**2+p(3,jslp)**2)
+        do kk=1,nslm
+          pb=dsqrt(p(1,jslm(kk))**2+p(2,jslm(kk))**2+p(3,jslm(kk))**2)
+          m2=2d0*(pa*pb-p(1,jslp)*p(1,jslm(kk))
+     &       -p(2,jslp)*p(2,jslm(kk))-p(3,jslp)*p(3,jslm(kk)))
+          mmaxee=max(mmaxee,dsqrt(max(m2,0d0)))
+          esummax=max(esummax,pa+pb)
+        enddo
+        if(mmaxee.lt.mmaxeemin) then
+          passcuts=.false.
+          return
+        endif
+        if(mmaxeemax.ge.0d0 .and. mmaxee.gt.mmaxeemax) then
+          passcuts=.false.
+          return
+        endif
+        if(esummax.lt.esummaxmin) then
+          passcuts=.false.
+          return
+        endif
       endif
 
  777  continue

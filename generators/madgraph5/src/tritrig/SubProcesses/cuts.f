@@ -61,6 +61,9 @@ C
       !Real*8 efRatVal
       integer nlppass,nlmpass,jpasslp,jpasslm,jpassrecoil,kk
       real*8 thetaratio
+      ! slicing cuts over both e+e- pairings
+      integer jslp, nslm, jslm(nexternal)
+      real*8 mmaxee, esummax
 
       character*20 formstr
 C
@@ -492,6 +495,42 @@ c...  Check: were inclusive criteria satisfied?
       if(.not.pairpass) then
        passcuts=.false.
        return
+      endif
+
+c...  Slicing cuts, evaluated over both e+e- pairings so that they do
+c...  not depend on which electron MadGraph labels as the recoil:
+c...    mmaxeemin < max(m(e+e-_1), m(e+e-_2)) < mmaxeemax (if >= 0)
+c...    max(E(e+)+E(e-_1), E(e+)+E(e-_2)) > esummaxmin
+      if(mmaxeemin.gt.0d0 .or. mmaxeemax.ge.0d0 .or.
+     &   esummaxmin.gt.0d0) then
+        jslp=0
+        nslm=0
+        do i=nincoming+1,nexternal
+          if(is_a_lp(i)) jslp=i
+          if(is_a_lm(i)) then
+            nslm=nslm+1
+            jslm(nslm)=i
+          endif
+        enddo
+        mmaxee=0d0
+        esummax=0d0
+        do kk=1,nslm
+          mmaxee=max(mmaxee,
+     &      dSqrt(max(Sumdot(p(0,jslp),p(0,jslm(kk)),+1d0),0d0)))
+          esummax=max(esummax,p(0,jslp)+p(0,jslm(kk)))
+        enddo
+        if(mmaxee.lt.mmaxeemin) then
+          passcuts=.false.
+          return
+        endif
+        if(mmaxeemax.ge.0d0 .and. mmaxee.gt.mmaxeemax) then
+          passcuts=.false.
+          return
+        endif
+        if(esummax.lt.esummaxmin) then
+          passcuts=.false.
+          return
+        endif
       endif
 
  777  continue

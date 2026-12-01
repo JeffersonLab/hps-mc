@@ -327,8 +327,10 @@ class MG(EventGenerator):
                 card_name = rhs.split('!')[0].split('#')[0].strip()
                 if card_name.lower() != name.lower():
                     continue
-                comment = rhs[len(rhs.split('!')[0]):] if '!' in rhs else '\n'
-                data[i] = " %s = %s %s" % (value, card_name, comment.rstrip('\n')) + '\n'
+                # keep the trailing comment, which starts with '!' or '#' depending on the MG version
+                body = rhs.split('!')[0].split('#')[0]
+                comment = rhs[len(body):].rstrip('\n')
+                data[i] = " %s = %s %s" % (value, card_name, comment) + '\n'
                 self.logger.info("Run card override: %s = %s" % (card_name, value))
                 found = True
             if not found:
@@ -500,6 +502,9 @@ class MG5(MG):
         dest = os.path.join(self.rundir, self.proc_dir)
         self.logger.debug("Copying '%s' to '%s'" % (src, dest))
         shutil.copytree(src, dest, symlinks=True)
+        # MadEvent needs <proc>/Events and <proc>/HTML, which git does not keep when empty (e.g. WAB)
+        for subdir in ("Events", "HTML"):
+            os.makedirs(os.path.join(dest, subdir), exist_ok=True)
 
         ## \todo FIXME: This doesn't seem to work as generate_events doesn't read the input config.
         """

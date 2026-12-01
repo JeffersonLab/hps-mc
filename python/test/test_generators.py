@@ -162,6 +162,17 @@ class test_MG_run_card(unittest.TestCase):
         # custom HPS cut with a similar name must be untouched
         self.assertIn(' 0.01 = mmllminsp    ! min invariant mass for at least one l+l- pair\n', new)
 
+    def test_override_hash_comment_card(self):
+        # MG5 3.x cards (e.g. WAB) use '#' comments
+        wab_card = os.path.join(os.path.dirname(self.src_card), '..', '..', 'WAB', 'Cards', 'run_card_3pt74.dat')
+        shutil.copyfile(wab_card, self.card)
+        mg = self.make_mg(run_card_overrides={'mmff': 0.2, 'eftot': 2.5})
+        mg.run_params = '3pt74'
+        mg.make_run_card(self.card)
+        new = self.read_card()
+        self.assertIn(' 0.2 = mmff # minimum invariant mass of electron and photon, -1 = no limit\n', new)
+        self.assertIn(' 2.5 = eftot # minimum total energy of electron and photon\n', new)
+
     def test_override_unknown_param_raises(self):
         mg = self.make_mg(run_card_overrides={'mmll_typo': 0.2})
         self.assertRaises(Exception, lambda: mg.make_run_card(self.card))
