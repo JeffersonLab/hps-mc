@@ -716,7 +716,7 @@ class BeamCoords(StdHepTool):
     """!
     Transform StdHep events into beam coordinates.
 
-    Optional parameters are: **beam_sigma_x**, **beam_sigma_y**, **beam_rot_x**,
+    Optional parameters are: **seed**, **beam_sigma_x**, **beam_sigma_y**, **beam_rot_x**,
     **beam_rot_y**, **beam_rot_z**, **target_x**, **target_y**, **target_z**
     """
 
@@ -773,11 +773,15 @@ class BeamCoords(StdHepTool):
         """!
         Return list of optional parameters.
 
-        Optional parameters are: **beam_sigma_x**, **beam_sigma_y**, **beam_rot_x**,
+        Optional parameters are: **seed**, **beam_sigma_x**, **beam_sigma_y**, **beam_rot_x**,
         **beam_rot_y**, **beam_rot_z**, **target_x**, **target_y**, **target_z**
+
+        The job seed seeds the beam-spot smearing; without it every job used seed 1 and
+        got the same smearing sequence.
         @return list of optional parameters
         """
         return [
+            "seed",
             "beam_sigma_x",
             "beam_sigma_y",
             "beam_rot_x",
@@ -793,7 +797,7 @@ class RandomSample(StdHepTool):
     """!
     Randomly sample StdHep events into a new file.
 
-    Optional parameters are: **nevents**, **mu**
+    Optional parameters are: **seed**, **nevents**, **mu**
     """
 
     def __init__(self, **kwargs):
@@ -839,10 +843,12 @@ class RandomSample(StdHepTool):
         """!
         Return list of optional parameters.
 
-        Optional parameters are: **nevents**, **mu**
+        Optional parameters are: **seed**, **nevents**, **mu**
+
+        The job seed seeds the sampling; without it every job used seed 1.
         @return list of optional parameters
         """
-        return ["nevents", "mu"]
+        return ["seed", "nevents", "mu"]
 
     def execute(self, log_out, log_err):
         """! Execute RandomSample component"""

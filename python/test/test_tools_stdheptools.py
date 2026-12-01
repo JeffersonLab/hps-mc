@@ -37,12 +37,19 @@ class TestBeamCoords(unittest.TestCase):
 
     def test_optional_parameters(self):
         beam_coords = BeamCoords()
-        self.assertEqual(beam_coords.optional_parameters(), ['beam_sigma_x', 'beam_sigma_y', 'beam_rot_x', 'beam_rot_y', 'beam_rot_z', 'target_x', 'target_y', 'target_z'])
+        self.assertEqual(beam_coords.optional_parameters(), ['seed', 'beam_sigma_x', 'beam_sigma_y', 'beam_rot_x', 'beam_rot_y', 'beam_rot_z', 'target_x', 'target_y', 'target_z'])
 
     def test_cmd_args(self):
         beam_coords = BeamCoords(inputs=['input1.stdhep', 'input2.stdhep'], outputs=['output.stdhep'])
         beam_coords.set_parameters({'beam_sigma_x': 11, 'beam_sigma_y': 12, 'beam_rot_x': 21, 'beam_rot_y': 22, 'beam_rot_z': 23, 'target_x': 31, 'target_y': 32, 'target_z': 33})
         self.assertEqual(beam_coords.cmd_args(), ['input1.stdhep', 'input2.stdhep', 'output.stdhep', '-s', '1', '-x', '11', '-y', '12', '-u', '21', '-v', '22', '-w', '23', '-X', '31', '-Y', '32', '-Z', '33'])
+
+    def test_seed_from_job_params(self):
+        # the job seed must reach the beam-spot smearing, otherwise every job uses seed 1
+        beam_coords = BeamCoords(inputs=['input.stdhep'], outputs=['output.stdhep'])
+        beam_coords.set_parameters({'seed': 1234, 'beam_sigma_x': 0.2})
+        args = beam_coords.cmd_args()
+        self.assertEqual(args[args.index('-s') + 1], '1234')
 
 
 class TestRandomSample(unittest.TestCase):
@@ -54,12 +61,19 @@ class TestRandomSample(unittest.TestCase):
 
     def test_optional_parameters(self):
         random_sample = RandomSample()
-        self.assertEqual(random_sample.optional_parameters(), ['nevents', 'mu'])
+        self.assertEqual(random_sample.optional_parameters(), ['seed', 'nevents', 'mu'])
 
     def test_cmd_args(self):
         random_sample = RandomSample(inputs=['input1.stdhep', 'input2.stdhep'], outputs=['output.stdhep'], seed=2)
         random_sample.set_parameters({'nevents': 100, 'mu': 1, 'seed': 2})
         self.assertEqual(random_sample.cmd_args(), ['input1.stdhep', 'input2.stdhep', 'output', '-s', '2', '-N', '1', '-n', '100', '-m', '1'])
+
+    def test_seed_from_job_params(self):
+        # seed given only as a job parameter (as in a real job), not to the constructor
+        random_sample = RandomSample(inputs=['input.stdhep'], outputs=['output.stdhep'])
+        random_sample.set_parameters({'seed': 1234, 'nevents': 100})
+        args = random_sample.cmd_args()
+        self.assertEqual(args[args.index('-s') + 1], '1234')
 
 
 class TestDisplaceTime(unittest.TestCase):
