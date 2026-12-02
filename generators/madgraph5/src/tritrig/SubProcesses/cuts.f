@@ -303,12 +303,12 @@ c     Put momenta in the common block to zero to start
          
       ENDIF ! IF FIRSTTIME
 
-      IF (CUTSDONE) THEN
-         PASSCUTS=CUTSPASSED
-         RETURN
-      ENDIF
+c     HPS: always evaluate the cuts. MadGraph caches the result per phase-space point and
+c     reuses it for the symmetric permutations of the momenta (symperms.inc), which is only
+c     valid for cuts that are symmetric under those permutations. The HPS fixed-target cuts
+c     (positron-, recoil- and labelled-pair-specific, and the max-pair-mass slicing cut) are not.
       CUTSDONE=.TRUE.
-c      CUTSPASSED=.FALSE.
+      CUTSPASSED=.FALSE.
 
 c
 c     Make sure have reasonable 4-momenta
