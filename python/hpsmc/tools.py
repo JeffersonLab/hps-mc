@@ -17,7 +17,8 @@ class SLIC(Component):
     """!
     Run the SLIC Geant4 simulation.
 
-    Optional parameters are: **nevents**, **macros**, **run_number**, **disable_particle_table** \n
+    Optional parameters are: **seed**, **nevents**, **skip_events**, **macros**, **run_number**,
+    **disable_particle_table** \n
     Required parameters are: **detector** \n
     Required configurations are: **slic_dir**, **detector_dir**
     """
@@ -25,6 +26,9 @@ class SLIC(Component):
     def __init__(self, **kwargs):
         ## List of macros to run (optional)
         self.macros = []
+        ## Number of input events to skip before simulating (optional); with nevents, lets
+        ## several jobs simulate disjoint ranges of one input file
+        self.skip_events = None
         ## Run number to set on output file (optional)
         self.run_number = None
         ## To be set from config or install dir
@@ -57,6 +61,9 @@ class SLIC(Component):
 
         if self.nevents is not None:
             args.extend(["-r", str(self.nevents)])
+
+        if self.skip_events is not None:
+            args.extend(["-s", str(self.skip_events)])
 
         if self.run_number is not None:
             args.extend(["-m", "run_number.mac"])
@@ -120,10 +127,14 @@ class SLIC(Component):
         """!
         Return list of optional parameters.
 
-        Optional parameters are: **nevents**, **macros**, **run_number**
+        Optional parameters are: **seed**, **nevents**, **skip_events**, **macros**, **run_number**,
+        **disable_particle_table**
+
+        The job seed is passed to SLIC as its random seed (-d); without it every job used seed 1.
+        skip_events (-s) skips that many input events before simulating nevents (-r) of them.
         @return  list of optional parameters
         """
-        return ["nevents", "macros", "run_number", "disable_particle_table"]
+        return ["seed", "nevents", "skip_events", "macros", "run_number", "disable_particle_table"]
 
     def required_parameters(self):
         """!
@@ -716,7 +727,7 @@ class BeamCoords(StdHepTool):
     """!
     Transform StdHep events into beam coordinates.
 
-    Optional parameters are: **beam_sigma_x**, **beam_sigma_y**, **beam_rot_x**,
+    Optional parameters are: **seed**, **beam_sigma_x**, **beam_sigma_y**, **beam_rot_x**,
     **beam_rot_y**, **beam_rot_z**, **target_x**, **target_y**, **target_z**
     """
 
@@ -773,11 +784,15 @@ class BeamCoords(StdHepTool):
         """!
         Return list of optional parameters.
 
-        Optional parameters are: **beam_sigma_x**, **beam_sigma_y**, **beam_rot_x**,
+        Optional parameters are: **seed**, **beam_sigma_x**, **beam_sigma_y**, **beam_rot_x**,
         **beam_rot_y**, **beam_rot_z**, **target_x**, **target_y**, **target_z**
+
+        The job seed seeds the beam-spot smearing; without it every job used seed 1 and
+        got the same smearing sequence.
         @return list of optional parameters
         """
         return [
+            "seed",
             "beam_sigma_x",
             "beam_sigma_y",
             "beam_rot_x",
@@ -793,7 +808,7 @@ class RandomSample(StdHepTool):
     """!
     Randomly sample StdHep events into a new file.
 
-    Optional parameters are: **nevents**, **mu**
+    Optional parameters are: **seed**, **nevents**, **mu**
     """
 
     def __init__(self, **kwargs):
@@ -839,10 +854,12 @@ class RandomSample(StdHepTool):
         """!
         Return list of optional parameters.
 
-        Optional parameters are: **nevents**, **mu**
+        Optional parameters are: **seed**, **nevents**, **mu**
+
+        The job seed seeds the sampling; without it every job used seed 1.
         @return list of optional parameters
         """
-        return ["nevents", "mu"]
+        return ["seed", "nevents", "mu"]
 
     def execute(self, log_out, log_err):
         """! Execute RandomSample component"""
@@ -982,6 +999,27 @@ class AddMotherFullTruth(StdHepTool):
         @return  list of arguments
         """
         return super().cmd_args()
+
+
+class AddLHETruth(StdHepTool):
+    """!
+    Append the LHE (generator-level) outgoing particles to each StdHep event as documentation
+    entries (status 3), so the exact generated kinematics travel with the event downstream.
+
+    The LHE -> StdHep converters transport the particles through the target, so the status-1
+    particles do not carry the generated momenta; quantities defined at generation (e.g. the pair
+    mass a sample is sliced in) must be recomputed from these copies. Inputs: a stdhep file and
+    the (unzipped) lhe file it was converted from, in that order.
+    """
+
+    def __init__(self, **kwargs):
+        StdHepTool.__init__(self, "add_lhe_truth", append_tok="lhe_truth", **kwargs)
+        if len(self.inputs) != 2:
+            raise Exception("Must have 2 input files: a stdhep file and a lhe file in order")
+        if os.path.splitext(self.inputs[0])[1] != ".stdhep":
+            raise Exception("The first input file must be a stdhep file")
+        if os.path.splitext(self.inputs[1])[1] != ".lhe":
+            raise Exception("The second input file must be a lhe file")
 
 
 class MergePoisson(StdHepTool):

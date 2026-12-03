@@ -136,6 +136,7 @@ c
             if (pass_point(p)) then
                fx = dsig(p,wgt,0) !Evaluate function
                wgt = wgt*fx
+               call hps_nan_guard(wgt,fx)
                if (wgt .ne. 0d0) call graph_point(p,wgt) !Update graphs
             else
                fx =0d0
@@ -311,6 +312,7 @@ c
                else
                   wgt = -xzoomfact
                endif
+               call hps_nan_guard(wgt,fx)
                if (wgt .gt. 0d0) call graph_point(p,wgt) !Update graphs
             else
                fx =0d0
@@ -2520,3 +2522,21 @@ C     LOCAL
 
 
 
+
+
+      subroutine hps_nan_guard(wgt,fx)
+c     HPS: a rare phase-space point can return a NaN weight; one such point makes the
+c     whole channel NaN and crashes combine_runs. Treat it as zero weight and count it.
+      implicit none
+      double precision wgt, fx
+      integer nnan
+      data nnan/0/
+      save nnan
+      if (wgt .ne. wgt .or. fx .ne. fx) then
+         nnan = nnan + 1
+         if (nnan .le. 20 .or. mod(nnan,1000) .eq. 0)
+     &      write(*,*) 'HPS NaN weight set to zero, count =', nnan
+         wgt = 0d0
+         fx = 0d0
+      endif
+      end

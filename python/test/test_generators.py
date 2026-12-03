@@ -1,5 +1,7 @@
 import unittest
 import os
+import shutil
+import tempfile
 
 from hpsmc.generators import EventGenerator, EGS5, MG, MG4, MG5
 
@@ -86,7 +88,8 @@ class test_MG(unittest.TestCase):
 
     def test_optional_params(self):
         mg = MG('mg')
-        self.assertEqual(mg.optional_parameters(), ['seed', 'param_card', 'apmass', 'map', 'mpid', 'mrhod'])
+        self.assertEqual(mg.optional_parameters(), ['seed', 'param_card', 'apmass', 'map', 'mpid', 'mrhod', 'Map', 'mchi', 'dmchi',
+                                                    'run_card_overrides'])
 
     def test_set_parameters(self):
         mg = MG('mg')
@@ -109,6 +112,70 @@ class test_MG(unittest.TestCase):
         mg.setup()
         mg_dir = os.getenv("HPSMC_DIR", None) + '/share/generators'
         self.assertEqual(mg.madgraph_dir, mg_dir)
+
+
+class test_MG_run_card(unittest.TestCase):
+    """Tests for MG.make_run_card, using the RAD 4pt55 run card from the source tree."""
+
+    src_card = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..',
+                            'generators', 'madgraph5', 'src', 'RAD', 'Cards', 'run_card_4pt55.dat')
+
+    def setUp(self):
+        self.tmpdir = tempfile.mkdtemp()
+        self.card = os.path.join(self.tmpdir, 'run_card.dat')
+        shutil.copyfile(self.src_card, self.card)
+        with open(self.src_card) as f:
+            self.orig = f.readlines()
+
+    def tearDown(self):
+        shutil.rmtree(self.tmpdir)
+
+    def make_mg(self, **params):
+        mg = MG('RAD')
+        p = {'nevents': 1234, 'run_params': '4pt55', 'seed': 42}
+        p.update(params)
+        mg.set_parameters(p)
+        return mg
+
+    def read_card(self):
+        with open(self.card) as f:
+            return f.readlines()
+
+    def changed_lines(self, new):
+        self.assertEqual(len(new), len(self.orig))
+        return [(o, n) for o, n in zip(self.orig, new) if o != n]
+
+    def test_no_overrides_only_nevents_and_seed_change(self):
+        self.make_mg().make_run_card(self.card)
+        changed = self.changed_lines(self.read_card())
+        self.assertEqual(len(changed), 2)
+        self.assertIn('1234 = nevents', changed[0][1])
+        self.assertIn('42 = iseed', changed[1][1])
+
+    def test_overrides_mass_window(self):
+        self.make_mg(run_card_overrides={'mmll': 0.2, 'mmllmax': 0.3}).make_run_card(self.card)
+        new = self.read_card()
+        changed = self.changed_lines(new)
+        self.assertEqual(len(changed), 4)
+        self.assertIn(' 0.2 = mmll ! min invariant mass of l+l- (same flavour) lepton pair\n', new)
+        self.assertIn(' 0.3 = mmllmax ! max invariant mass of l+l- (same flavour) lepton pair\n', new)
+        # custom HPS cut with a similar name must be untouched
+        self.assertIn(' 0.01 = mmllminsp    ! min invariant mass for at least one l+l- pair\n', new)
+
+    def test_override_hash_comment_card(self):
+        # MG5 3.x cards (e.g. WAB) use '#' comments
+        wab_card = os.path.join(os.path.dirname(self.src_card), '..', '..', 'WAB', 'Cards', 'run_card_3pt74.dat')
+        shutil.copyfile(wab_card, self.card)
+        mg = self.make_mg(run_card_overrides={'mmff': 0.2, 'eftot': 2.5})
+        mg.run_params = '3pt74'
+        mg.make_run_card(self.card)
+        new = self.read_card()
+        self.assertIn(' 0.2 = mmff # minimum invariant mass of electron and photon, -1 = no limit\n', new)
+        self.assertIn(' 2.5 = eftot # minimum total energy of electron and photon\n', new)
+
+    def test_override_unknown_param_raises(self):
+        mg = self.make_mg(run_card_overrides={'mmll_typo': 0.2})
+        self.assertRaises(Exception, lambda: mg.make_run_card(self.card))
 
 
 class test_MG4(unittest.TestCase):
