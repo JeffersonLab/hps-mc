@@ -13,7 +13,9 @@
  * them, so the status-1 particles no longer carry the generated momenta. Quantities defined at
  * generation, e.g. the pair mass used to slice a sample, must be recomputed from these copies.
  *
- * Each copy has the LHE PDG ID and four-momentum, no mother and no daughters, and the vertex of
+ * Each copy has the LHE PDG ID and four-momentum, no daughters, one root mother of the simulated
+ * particles as its only mother (one full set per root, so it stays in whichever particle tree the
+ * HPS readout keeps), and the vertex of
  * the first status-1 particle of the event. The heavy target (|PDG| = 9000002 by default) and
  * incoming particles are skipped. StdHep and LHE events are matched in order; the tool fails if
  * their numbers differ.
@@ -92,16 +94,49 @@ int main(int argc, char **argv)
       fprintf(stderr, "add_lhe_truth: LHE file has fewer events than the StdHep file (%ld)\n", n);
       return 2;
     }
+    // Roots of the simulated particles: follow the first mother up from every status-1 entry. The
+    // HPS readout keeps only the particle trees (root and all descendants) of particles that made
+    // hits, so a parentless copy is dropped, and a copy with two mothers breaks the output when only
+    // one of the two trees is kept (dangling parent). So every root gets its own complete set of
+    // copies, each copy with that root as its only mother. RAD from AddMotherFullTruth has two roots
+    // (623 recoil, 622 pair) and gets two identical sets; whichever tree is read out carries one.
     double vtx[4] = {0.0, 0.0, 0.0, 0.0};
+    vector<int> roots;  // 1-based StdHep indices
+    bool have_vtx = false;
     for (size_t i = 0; i < event.size(); i++) {
-      if (event[i].isthep == 1) {
+      if (event[i].isthep != 1) continue;
+      if (!have_vtx) {
         for (int j = 0; j < 4; j++) vtx[j] = event[i].vhep[j];
-        break;
+        have_vtx = true;
       }
+      int r = (int) i + 1;
+      for (int guard = 0; guard < 100 && event[r - 1].jmohep[0] > 0; guard++) r = event[r - 1].jmohep[0];
+      if (r == (int) i + 1) continue;  // no mother: not part of a documented tree
+      bool seen = false;
+      for (size_t k = 0; k < roots.size(); k++) seen = seen || roots[k] == r;
+      if (!seen) roots.push_back(r);
     }
-    for (size_t i = 0; i < truth.size(); i++) {
-      for (int j = 0; j < 4; j++) truth[i].vhep[j] = vtx[j];
-      event.push_back(truth[i]);
+    if (roots.empty()) roots.push_back(0);  // no documented tree: one parentless set
+    for (size_t k = 0; k < roots.size(); k++) {
+      int r = roots[k];
+      int first = (int) event.size() + 1;
+      for (size_t i = 0; i < truth.size(); i++) {
+        stdhep_entry e = truth[i];
+        for (int j = 0; j < 4; j++) e.vhep[j] = vtx[j];
+        e.jmohep[0] = e.jmohep[1] = r;
+        event.push_back(e);
+      }
+      // Point the root's daughter range at its copies too: extend it when they directly follow its
+      // daughters, or set it when the root had none.
+      if (r > 0 && !truth.empty()) {
+        stdhep_entry &m = event[r - 1];
+        if (m.jdahep[0] == 0) {
+          m.jdahep[0] = first;
+          m.jdahep[1] = (int) event.size();
+        } else if (m.jdahep[1] == first - 1) {
+          m.jdahep[1] = (int) event.size();
+        }
+      }
     }
     write_stdhep(&event, nevhep);
     write_file(ostream);
