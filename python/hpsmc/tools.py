@@ -17,7 +17,8 @@ class SLIC(Component):
     """!
     Run the SLIC Geant4 simulation.
 
-    Optional parameters are: **nevents**, **macros**, **run_number**, **disable_particle_table** \n
+    Optional parameters are: **seed**, **nevents**, **skip_events**, **macros**, **run_number**,
+    **disable_particle_table** \n
     Required parameters are: **detector** \n
     Required configurations are: **slic_dir**, **detector_dir**
     """
@@ -25,6 +26,9 @@ class SLIC(Component):
     def __init__(self, **kwargs):
         ## List of macros to run (optional)
         self.macros = []
+        ## Number of input events to skip before simulating (optional); with nevents, lets
+        ## several jobs simulate disjoint ranges of one input file
+        self.skip_events = None
         ## Run number to set on output file (optional)
         self.run_number = None
         ## To be set from config or install dir
@@ -57,6 +61,9 @@ class SLIC(Component):
 
         if self.nevents is not None:
             args.extend(["-r", str(self.nevents)])
+
+        if self.skip_events is not None:
+            args.extend(["-s", str(self.skip_events)])
 
         if self.run_number is not None:
             args.extend(["-m", "run_number.mac"])
@@ -120,13 +127,14 @@ class SLIC(Component):
         """!
         Return list of optional parameters.
 
-        Optional parameters are: **seed**, **nevents**, **macros**, **run_number**,
+        Optional parameters are: **seed**, **nevents**, **skip_events**, **macros**, **run_number**,
         **disable_particle_table**
 
         The job seed is passed to SLIC as its random seed (-d); without it every job used seed 1.
+        skip_events (-s) skips that many input events before simulating nevents (-r) of them.
         @return  list of optional parameters
         """
-        return ["seed", "nevents", "macros", "run_number", "disable_particle_table"]
+        return ["seed", "nevents", "skip_events", "macros", "run_number", "disable_particle_table"]
 
     def required_parameters(self):
         """!
