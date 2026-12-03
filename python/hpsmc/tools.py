@@ -1001,6 +1001,27 @@ class AddMotherFullTruth(StdHepTool):
         return super().cmd_args()
 
 
+class AddLHETruth(StdHepTool):
+    """!
+    Append the LHE (generator-level) outgoing particles to each StdHep event as documentation
+    entries (status 3), so the exact generated kinematics travel with the event downstream.
+
+    The LHE -> StdHep converters transport the particles through the target, so the status-1
+    particles do not carry the generated momenta; quantities defined at generation (e.g. the pair
+    mass a sample is sliced in) must be recomputed from these copies. Inputs: a stdhep file and
+    the (unzipped) lhe file it was converted from, in that order.
+    """
+
+    def __init__(self, **kwargs):
+        StdHepTool.__init__(self, "add_lhe_truth", append_tok="lhe_truth", **kwargs)
+        if len(self.inputs) != 2:
+            raise Exception("Must have 2 input files: a stdhep file and a lhe file in order")
+        if os.path.splitext(self.inputs[0])[1] != ".stdhep":
+            raise Exception("The first input file must be a stdhep file")
+        if os.path.splitext(self.inputs[1])[1] != ".lhe":
+            raise Exception("The second input file must be a lhe file")
+
+
 class MergePoisson(StdHepTool):
     """!
     Merge StdHep files, applying poisson sampling.

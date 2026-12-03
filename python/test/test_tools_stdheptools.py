@@ -1,6 +1,6 @@
 import unittest
 
-from hpsmc.tools import StdHepTool, BeamCoords, RandomSample, DisplaceTime, DisplaceUni, AddMother, AddMotherFullTruth, MergePoisson, MergeFiles
+from hpsmc.tools import StdHepTool, BeamCoords, RandomSample, DisplaceTime, DisplaceUni, AddMother, AddMotherFullTruth, AddLHETruth, MergePoisson, MergeFiles
 
 
 class TestStdHepTools(unittest.TestCase):
@@ -135,6 +135,23 @@ class TestMotherFullTruth(unittest.TestCase):
     def test_cmd_args(self):
         add_mother_full_truth = AddMotherFullTruth(inputs=['input1.stdhep', 'input2.lhe'], outputs=['output.stdhep'])
         self.assertEqual(add_mother_full_truth.cmd_args(), ['input1.stdhep', 'input2.lhe', 'output.stdhep'])
+
+
+class TestAddLHETruth(unittest.TestCase):
+
+    def test_init(self):
+        tool = AddLHETruth(inputs=['events.stdhep', 'events.lhe'], outputs=['out.stdhep'])
+        self.assertEqual(tool.name, 'add_lhe_truth')
+        self.assertEqual(tool.command, 'stdhep_add_lhe_truth')
+
+    def test_init_with_wrong_inputs(self):
+        self.assertRaises(Exception, lambda: AddLHETruth(inputs=['events.stdhep'], outputs=['out.stdhep']))
+        self.assertRaises(Exception, lambda: AddLHETruth(inputs=['events.lhe', 'events.stdhep'], outputs=['out.stdhep']))
+        self.assertRaises(Exception, lambda: AddLHETruth(inputs=['events.stdhep', 'events.lhe.gz'], outputs=['out.stdhep']))
+
+    def test_cmd_args(self):
+        tool = AddLHETruth(inputs=['events.stdhep', 'events.lhe'], outputs=['out.stdhep'])
+        self.assertEqual(tool.cmd_args(), ['events.stdhep', 'events.lhe', 'out.stdhep'])
 
 
 class TestMergePoisson(unittest.TestCase):

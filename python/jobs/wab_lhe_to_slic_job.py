@@ -7,7 +7,7 @@ Same chain as the 2021 central WAB production (wab_prep_and_slic): LHE -> StdHep
 default EGS5 converter (propagates the particles through the target), AddMother, BeamCoords, SLIC.
 """
 from hpsmc.generators import StdHepConverter
-from hpsmc.tools import AddMother, BeamCoords, SLIC
+from hpsmc.tools import Unzip, AddMother, AddLHETruth, BeamCoords, SLIC
 
 job.description = 'wab from LHE to slic'
 
@@ -26,12 +26,17 @@ cnv = StdHepConverter(name=converter, inputs=inputs, outputs=['wab.stdhep'])
 ## Add mother particle
 mom = AddMother(inputs=cnv.output_files(), outputs=['wab_mom.stdhep'])
 
+## Optionally append the LHE particles as status-3 copies (exact generated kinematics, e.g. for mass slicing)
+add_lhe_truth = job.params.get('add_lhe_truth', False)
+unzip = Unzip(inputs=inputs, outputs=['wab.lhe'])
+truth = AddLHETruth(inputs=[mom.output_files()[0], unzip.output_files()[0]], outputs=['wab_mom_truth.stdhep'])
+
 ## Rotate events into beam coords
-rot = BeamCoords(inputs=mom.output_files(), outputs=['wab_mom_rot.stdhep'])
+rot = BeamCoords(inputs=(truth if add_lhe_truth else mom).output_files(), outputs=['wab_mom_rot.stdhep'])
 
 ## SLIC
 slic = SLIC(inputs=rot.output_files(), outputs=['wab_mom_rot.slcio'],
             nevents=nevents + 1)
 
 ## Run the job
-job.add([cnv, mom, rot, slic])
+job.add(([unzip] if add_lhe_truth else []) + [cnv, mom] + ([truth] if add_lhe_truth else []) + [rot, slic])
