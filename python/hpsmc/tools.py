@@ -773,11 +773,14 @@ class BeamCoords(StdHepTool):
         """!
         Return list of optional parameters.
 
-        Optional parameters are: **beam_sigma_x**, **beam_sigma_y**, **beam_rot_x**,
-        **beam_rot_y**, **beam_rot_z**, **target_x**, **target_y**, **target_z**
+        Optional parameters are: **nevents**, **seed**, **beam_sigma_x**,
+        **beam_sigma_y**, **beam_rot_x**, **beam_rot_y**, **beam_rot_z**,
+        **target_x**, **target_y**, **target_z**
         @return list of optional parameters
         """
         return [
+            "nevents",
+            "seed",
             "beam_sigma_x",
             "beam_sigma_y",
             "beam_rot_x",
@@ -839,10 +842,10 @@ class RandomSample(StdHepTool):
         """!
         Return list of optional parameters.
 
-        Optional parameters are: **nevents**, **mu**
+        Optional parameters are: **nevents**, **seed**, **mu**
         @return list of optional parameters
         """
-        return ["nevents", "mu"]
+        return ["nevents", "seed", "mu"]
 
     def execute(self, log_out, log_err):
         """! Execute RandomSample component"""
@@ -907,10 +910,10 @@ class DisplaceTime(StdHepTool):
         """!
         Return list of optional parameters.
 
-        Optional parameters are: **ctau**
+        Optional parameters are: **nevents**, **seed**, **ctau**
         @return list of optional parameters
         """
-        return ["ctau"]
+        return ["nevents", "seed", "ctau"]
 
 
 class DisplaceUni(StdHepTool):
@@ -941,10 +944,10 @@ class DisplaceUni(StdHepTool):
         """!
         Return list of optional parameters.
 
-        Optional parameters are: **ctau**
+        Optional parameters are: **nevents**, **seed**, **ctau**
         @return list of optional parameters
         """
-        return ["ctau"]
+        return ["nevents", "seed", "ctau"]
 
 
 class AddMother(StdHepTool):
