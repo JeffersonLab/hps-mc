@@ -1518,6 +1518,51 @@ class Unzip(Component):
         return 0
 
 
+class LHERadiate(Component):
+    """!
+    Add the QED radiation missing from tree-level MadGraph LHE files (beam straggling in the target
+    before the vertex, initial- and final-state radiation); see hpsmc.lhe_radiate.
+
+    One input LHE file (.lhe or .lhe.gz) and one output. Options (all optional) come from the dict
+    given as 'options', i.e. the job parameter lhe_radiation: isr, fsr, photons (bool), structure
+    ('kf' or 'll'), target_x0, q_gev, eta_scale, min_photon. The random seed is the job seed.
+    """
+
+    def __init__(self, options=None, **kwargs):
+        ## radiation options (see hpsmc.lhe_radiate)
+        self.options = dict(options or {})
+        Component.__init__(self, name="lhe_radiate", command="lhe_radiate", **kwargs)
+
+    def output_files(self):
+        """! Return list of output files."""
+        if self.outputs:
+            return self.outputs
+        base = os.path.basename(self.input_files()[0])
+        return ["radiated_" + (base[:-3] if base.endswith(".gz") else base)]
+
+    def execute(self, log_out, log_err):
+        """! Execute LHERadiate component."""
+        from hpsmc import lhe_radiate
+        seed = self.seed if getattr(self, "seed", None) is not None else 1
+        args = [self.input_files()[0], self.output_files()[0], "--seed", str(seed)]
+        o = self.options
+        if not o.get("isr", True):
+            args.append("--no-isr")
+        if not o.get("fsr", True):
+            args.append("--no-fsr")
+        if not o.get("photons", True):
+            args.append("--no-photons")
+        for key in ("structure", "target_x0", "q_gev", "eta_scale", "min_photon"):
+            if o.get(key) is not None:
+                args += ["--" + key.replace("_", "-"), str(o[key])]
+        opts = lhe_radiate.parser().parse_args(args)
+        nev, nph = lhe_radiate.process(opts.input, opts.output, opts)
+        self.logger.info("Radiated %d events (%d photons appended): %s -> %s" % (nev, nph, opts.input, opts.output))
+        log_out.write("lhe_radiate %s\n" % " ".join(args))
+        log_out.flush()
+        return 0
+
+
 class LCIODumpEvent(Component):
     """!
     Dump LCIO event information.
