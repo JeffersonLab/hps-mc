@@ -37,12 +37,12 @@ class TestBeamCoords(unittest.TestCase):
 
     def test_optional_parameters(self):
         beam_coords = BeamCoords()
-        self.assertEqual(beam_coords.optional_parameters(), ['seed', 'beam_sigma_x', 'beam_sigma_y', 'beam_rot_x', 'beam_rot_y', 'beam_rot_z', 'target_x', 'target_y', 'target_z'])
+        self.assertEqual(beam_coords.optional_parameters(), ['nevents', 'seed', 'beam_sigma_x', 'beam_sigma_y', 'beam_rot_x', 'beam_rot_y', 'beam_rot_z', 'target_x', 'target_y', 'target_z'])
 
     def test_cmd_args(self):
         beam_coords = BeamCoords(inputs=['input1.stdhep', 'input2.stdhep'], outputs=['output.stdhep'])
-        beam_coords.set_parameters({'beam_sigma_x': 11, 'beam_sigma_y': 12, 'beam_rot_x': 21, 'beam_rot_y': 22, 'beam_rot_z': 23, 'target_x': 31, 'target_y': 32, 'target_z': 33})
-        self.assertEqual(beam_coords.cmd_args(), ['input1.stdhep', 'input2.stdhep', 'output.stdhep', '-s', '1', '-x', '11', '-y', '12', '-u', '21', '-v', '22', '-w', '23', '-X', '31', '-Y', '32', '-Z', '33'])
+        beam_coords.set_parameters({'seed': 2, 'beam_sigma_x': 11, 'beam_sigma_y': 12, 'beam_rot_x': 21, 'beam_rot_y': 22, 'beam_rot_z': 23, 'target_x': 31, 'target_y': 32, 'target_z': 33})
+        self.assertEqual(beam_coords.cmd_args(), ['input1.stdhep', 'input2.stdhep', 'output.stdhep', '-s', '2', '-x', '11', '-y', '12', '-u', '21', '-v', '22', '-w', '23', '-X', '31', '-Y', '32', '-Z', '33'])
 
     def test_seed_from_job_params(self):
         # the job seed must reach the beam-spot smearing, otherwise every job uses seed 1
@@ -61,10 +61,10 @@ class TestRandomSample(unittest.TestCase):
 
     def test_optional_parameters(self):
         random_sample = RandomSample()
-        self.assertEqual(random_sample.optional_parameters(), ['seed', 'nevents', 'mu'])
+        self.assertEqual(random_sample.optional_parameters(), ['nevents', 'seed', 'mu'])
 
     def test_cmd_args(self):
-        random_sample = RandomSample(inputs=['input1.stdhep', 'input2.stdhep'], outputs=['output.stdhep'], seed=2)
+        random_sample = RandomSample(inputs=['input1.stdhep', 'input2.stdhep'], outputs=['output.stdhep'])
         random_sample.set_parameters({'nevents': 100, 'mu': 1, 'seed': 2})
         self.assertEqual(random_sample.cmd_args(), ['input1.stdhep', 'input2.stdhep', 'output', '-s', '2', '-N', '1', '-n', '100', '-m', '1'])
 
@@ -85,12 +85,12 @@ class TestDisplaceTime(unittest.TestCase):
 
     def test_optional_parameters(self):
         displace_time = DisplaceTime()
-        self.assertEqual(displace_time.optional_parameters(), ['ctau'])
+        self.assertEqual(displace_time.optional_parameters(), ['nevents', 'seed', 'ctau'])
 
     def test_cmd_args(self):
         displace_time = DisplaceTime(inputs=['input1.stdhep', 'input2.stdhep'], outputs=['output.stdhep'])
-        displace_time.set_parameters({'ctau': 1})
-        self.assertEqual(displace_time.cmd_args(), ['input1.stdhep', 'input2.stdhep', 'output.stdhep', '-s', '1', '-l', '1'])
+        displace_time.set_parameters({'ctau': 1, 'seed': 2})
+        self.assertEqual(displace_time.cmd_args(), ['input1.stdhep', 'input2.stdhep', 'output.stdhep', '-s', '2', '-l', '1'])
 
 
 class TestDisplaceUni(unittest.TestCase):
@@ -102,12 +102,12 @@ class TestDisplaceUni(unittest.TestCase):
 
     def test_optional_parameters(self):
         displace_uni = DisplaceUni()
-        self.assertEqual(displace_uni.optional_parameters(), ['ctau'])
+        self.assertEqual(displace_uni.optional_parameters(), ['nevents', 'seed', 'ctau'])
 
     def test_cmd_args(self):
         displace_uni = DisplaceUni(inputs=['input1.stdhep', 'input2.stdhep'], outputs=['output.stdhep'])
-        displace_uni.set_parameters({'ctau': 1})
-        self.assertEqual(displace_uni.cmd_args(), ['input1.stdhep', 'input2.stdhep', 'output.stdhep', '-s', '1', '-l', '1'])
+        displace_uni.set_parameters({'ctau': 1, 'seed': 2})
+        self.assertEqual(displace_uni.cmd_args(), ['input1.stdhep', 'input2.stdhep', 'output.stdhep', '-s', '2', '-l', '1'])
 
 
 class TestAddMother(unittest.TestCase):
