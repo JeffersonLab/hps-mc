@@ -25,6 +25,9 @@ c     any lepton
 c     pair cuts
       real*8 eltot, mmeemin, mmeemax, thetaratiomax, thetaratiomin
 
+c     slicing cuts over both e+e- pairings: max pair mass, max pair energy sum
+      real*8 mmaxeemin, mmaxeemax, esummaxmin
+
       COMMON /TO_FT_CUTS/
      &     eminpos, emaxpos,
      &     thetaminpos, thetamaxpos,
@@ -38,7 +41,8 @@ c     pair cuts
      &     eminanyl, emaxanyl,
      &     thetaminanyl, thetamaxanyl,
      &     thetaxminanyl, thetaxmaxanyl, thetayminanyl, thetaymaxanyl,
-     &     eltot, mmeemin, mmeemax, thetaratiomax, thetaratiomin
+     &     eltot, mmeemin, mmeemax, thetaratiomax, thetaratiomin,
+     &     mmaxeemin, mmaxeemax, esummaxmin
      
 
 C

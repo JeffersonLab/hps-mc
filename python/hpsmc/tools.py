@@ -17,7 +17,8 @@ class SLIC(Component):
     """!
     Run the SLIC Geant4 simulation.
 
-    Optional parameters are: **nevents**, **macros**, **run_number**, **disable_particle_table** \n
+    Optional parameters are: **seed**, **nevents**, **skip_events**, **macros**, **run_number**,
+    **disable_particle_table** \n
     Required parameters are: **detector** \n
     Required configurations are: **slic_dir**, **detector_dir**
     """
@@ -25,6 +26,9 @@ class SLIC(Component):
     def __init__(self, **kwargs):
         ## List of macros to run (optional)
         self.macros = []
+        ## Number of input events to skip before simulating (optional); with nevents, lets
+        ## several jobs simulate disjoint ranges of one input file
+        self.skip_events = None
         ## Run number to set on output file (optional)
         self.run_number = None
         ## To be set from config or install dir
@@ -57,6 +61,9 @@ class SLIC(Component):
 
         if self.nevents is not None:
             args.extend(["-r", str(self.nevents)])
+
+        if self.skip_events is not None:
+            args.extend(["-s", str(self.skip_events)])
 
         if self.run_number is not None:
             args.extend(["-m", "run_number.mac"])
@@ -120,10 +127,14 @@ class SLIC(Component):
         """!
         Return list of optional parameters.
 
-        Optional parameters are: **nevents**, **macros**, **run_number**
+        Optional parameters are: **seed**, **nevents**, **skip_events**, **macros**, **run_number**,
+        **disable_particle_table**
+
+        The job seed is passed to SLIC as its random seed (-d); without it every job used seed 1.
+        skip_events (-s) skips that many input events before simulating nevents (-r) of them.
         @return  list of optional parameters
         """
-        return ["nevents", "macros", "run_number", "disable_particle_table"]
+        return ["seed", "nevents", "skip_events", "macros", "run_number", "disable_particle_table"]
 
     def required_parameters(self):
         """!
@@ -716,7 +727,7 @@ class BeamCoords(StdHepTool):
     """!
     Transform StdHep events into beam coordinates.
 
-    Optional parameters are: **beam_sigma_x**, **beam_sigma_y**, **beam_rot_x**,
+    Optional parameters are: **seed**, **beam_sigma_x**, **beam_sigma_y**, **beam_rot_x**,
     **beam_rot_y**, **beam_rot_z**, **target_x**, **target_y**, **target_z**
     """
 
@@ -796,7 +807,7 @@ class RandomSample(StdHepTool):
     """!
     Randomly sample StdHep events into a new file.
 
-    Optional parameters are: **nevents**, **mu**
+    Optional parameters are: **seed**, **nevents**, **mu**
     """
 
     def __init__(self, **kwargs):
@@ -985,6 +996,27 @@ class AddMotherFullTruth(StdHepTool):
         @return  list of arguments
         """
         return super().cmd_args()
+
+
+class AddLHETruth(StdHepTool):
+    """!
+    Append the LHE (generator-level) outgoing particles to each StdHep event as documentation
+    entries (status 3), so the exact generated kinematics travel with the event downstream.
+
+    The LHE -> StdHep converters transport the particles through the target, so the status-1
+    particles do not carry the generated momenta; quantities defined at generation (e.g. the pair
+    mass a sample is sliced in) must be recomputed from these copies. Inputs: a stdhep file and
+    the (unzipped) lhe file it was converted from, in that order.
+    """
+
+    def __init__(self, **kwargs):
+        StdHepTool.__init__(self, "add_lhe_truth", append_tok="lhe_truth", **kwargs)
+        if len(self.inputs) != 2:
+            raise Exception("Must have 2 input files: a stdhep file and a lhe file in order")
+        if os.path.splitext(self.inputs[0])[1] != ".stdhep":
+            raise Exception("The first input file must be a stdhep file")
+        if os.path.splitext(self.inputs[1])[1] != ".lhe":
+            raise Exception("The second input file must be a lhe file")
 
 
 class MergePoisson(StdHepTool):
@@ -1480,6 +1512,51 @@ class Unzip(Component):
             ) as out_file:
                 shutil.copyfileobj(in_file, out_file)
                 self.logger.debug("Unzipped '%s' to '%s'" % (inputfile, outputfile))
+        return 0
+
+
+class LHERadiate(Component):
+    """!
+    Add the QED radiation missing from tree-level MadGraph LHE files (beam straggling in the target
+    before the vertex, initial- and final-state radiation); see hpsmc.lhe_radiate.
+
+    One input LHE file (.lhe or .lhe.gz) and one output. Options (all optional) come from the dict
+    given as 'options', i.e. the job parameter lhe_radiation: isr, fsr, photons (bool), structure
+    ('kf' or 'll'), target_x0, q_gev, eta_scale, min_photon. The random seed is the job seed.
+    """
+
+    def __init__(self, options=None, **kwargs):
+        ## radiation options (see hpsmc.lhe_radiate)
+        self.options = dict(options or {})
+        Component.__init__(self, name="lhe_radiate", command="lhe_radiate", **kwargs)
+
+    def output_files(self):
+        """! Return list of output files."""
+        if self.outputs:
+            return self.outputs
+        base = os.path.basename(self.input_files()[0])
+        return ["radiated_" + (base[:-3] if base.endswith(".gz") else base)]
+
+    def execute(self, log_out, log_err):
+        """! Execute LHERadiate component."""
+        from hpsmc import lhe_radiate
+        seed = self.seed if getattr(self, "seed", None) is not None else 1
+        args = [self.input_files()[0], self.output_files()[0], "--seed", str(seed)]
+        o = self.options
+        if not o.get("isr", True):
+            args.append("--no-isr")
+        if not o.get("fsr", True):
+            args.append("--no-fsr")
+        if not o.get("photons", True):
+            args.append("--no-photons")
+        for key in ("structure", "target_x0", "q_gev", "eta_scale", "min_photon"):
+            if o.get(key) is not None:
+                args += ["--" + key.replace("_", "-"), str(o[key])]
+        opts = lhe_radiate.parser().parse_args(args)
+        nev, nph = lhe_radiate.process(opts.input, opts.output, opts)
+        self.logger.info("Radiated %d events (%d photons appended): %s -> %s" % (nev, nph, opts.input, opts.output))
+        log_out.write("lhe_radiate %s\n" % " ".join(args))
+        log_out.flush()
         return 0
 
 
