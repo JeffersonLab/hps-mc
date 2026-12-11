@@ -1,26 +1,27 @@
 Examples  {#examples}
 ========
 
-HPS-MC contains an extensive list of examples of running different components. These examples are designed to run on every machine that has a working installation of hps-mc. In addition to that, they should run relatively fast so that they allow new users to get a quick and extensive overview hps-mc and allow easy testing of functionality. Please see below for a list of all examples. The list contains links to the documentation of each example.
+Each directory has one `job.json` for the job script of the same name in `python/jobs`:
 
-- @subpage apgentoslic
-- @subpage beamcoords
-- @subpage beamgen
-- @subpage beamslic
-- @subpage datacnv
-- @subpage dummy
-- @subpage feeslictorecon
-- @subpage hpstr
-- @subpage mollergen
-- @subpage radgen
-- @subpage readoutrecon
-- @subpage runexamples
-- @subpage simp
-- @subpage slictoanaMC
-- @subpage tritrigbeam
-- @subpage tritriggen
-- @subpage tritrigslicfullchain
-- @subpage wabgensample
+| example                     | sample                                  |
+|-----------------------------|-----------------------------------------|
+| ap_gen_to_recon             | A' 100 MeV, 2021                        |
+| ap_pulser_gen_to_recon      | A' 120 MeV + pulser overlay, 2021       |
+| tritrig_gen_to_recon        | tritrig, 2021                           |
+| tritrig_pulser_gen_to_recon | tritrig + pulser overlay, 2021          |
+| wab_gen_to_recon            | WAB, 2021                               |
+| wab_pulser_gen_to_recon     | WAB + pulser overlay, 2021              |
+| bh_gen_to_recon             | Bethe-Heitler, 2021                     |
+| bh_pulser_gen_to_recon      | Bethe-Heitler + pulser overlay, 2021    |
+| fee_gen_to_recon            | FEE (example json: 2019)                |
+
+Run one with:
+
+    cd examples/tritrig_gen_to_recon
+    hps-mc-job run tritrig_gen_to_recon job.json
+
+For the pulser jobs, set `pulser_file` in `job.json` to a pulser-data LCIO file first.
+The older examples are in `examples/archive`.
 
 #### Job parameters    {#params}
 Each job in hps-mc is run with a `job.json` parameter list. These configuration files contain several parameters, the most common of which are explained below.

@@ -88,8 +88,8 @@ class TestJobScriptDatabase(unittest.TestCase):
     def test_get_script_path(self):
         job_script_database = JobScriptDatabase()
         basepath = os.path.join(os.environ['HPSMC_DIR'], 'lib', 'python', 'jobs')
-        self.assertEqual(job_script_database.get_script_path("slic"), os.path.join(basepath, 'slic_job.py'))
-        self.assertEqual(job_script_database.get_script_path("tritrig_gen"), os.path.join(basepath, 'tritrig_gen_job.py'))
+        self.assertEqual(job_script_database.get_script_path("bh_gen_to_recon"), os.path.join(basepath, 'bh_gen_to_recon_job.py'))
+        self.assertEqual(job_script_database.get_script_path("tritrig_gen_to_recon"), os.path.join(basepath, 'tritrig_gen_to_recon_job.py'))
 
     @unittest.skip("Test is broken")
     def test_get_script_names(self):
@@ -99,7 +99,7 @@ class TestJobScriptDatabase(unittest.TestCase):
 
     def test_exists(self):
         job_script_database = JobScriptDatabase()
-        self.assertTrue(job_script_database.exists("slic"))
+        self.assertTrue(job_script_database.exists("bh_gen_to_recon"))
         self.assertFalse(job_script_database.exists("does_not_exist"))
 
 
