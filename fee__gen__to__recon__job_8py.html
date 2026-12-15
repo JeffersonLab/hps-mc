@@ -98,6 +98,9 @@ $(function(){initNavTree('fee__gen__to__recon__job_8py.html','',''); });
 </div><!--header-->
 <div class="contents">
 
+<p>FEE (full-energy electron) generation to MiniDST.  
+<a href="#details">More...</a></p>
+
 <p><a href="fee__gen__to__recon__job_8py_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
@@ -107,26 +110,18 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a2661f439a4a94ffdcd5e47ae1da0bb1d" id="r_a2661f439a4a94ffdcd5e47ae1da0bb1d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefee__gen__to__recon__job.html#a2661f439a4a94ffdcd5e47ae1da0bb1d">description</a></td></tr>
-<tr class="memitem:afde3b66b6b41bd008469f366fa756e54" id="r_afde3b66b6b41bd008469f366fa756e54"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefee__gen__to__recon__job.html#afde3b66b6b41bd008469f366fa756e54">inputs</a> = list(job.input_files.values())</td></tr>
-<tr class="memdesc:afde3b66b6b41bd008469f366fa756e54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get job input file targets.  <br /></td></tr>
-<tr class="memitem:a5209ed8d981dc170e77bea159c5bbe48" id="r_a5209ed8d981dc170e77bea159c5bbe48"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefee__gen__to__recon__job.html#a5209ed8d981dc170e77bea159c5bbe48">nevents</a> = job.params['nevents']</td></tr>
-<tr class="memitem:adcc537972519ce9a382a1f3be803c91c" id="r_adcc537972519ce9a382a1f3be803c91c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefee__gen__to__recon__job.html#adcc537972519ce9a382a1f3be803c91c">egs5</a> = <a class="el" href="classhpsmc_1_1generators_1_1EGS5.html">EGS5</a>(name=&quot;beam_v7_%s&quot; % job.params['run_params'])</td></tr>
-<tr class="memdesc:adcc537972519ce9a382a1f3be803c91c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate beam.  <br /></td></tr>
-<tr class="memitem:a1db2ab3d82c6029ee441423308802a74" id="r_a1db2ab3d82c6029ee441423308802a74"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefee__gen__to__recon__job.html#a1db2ab3d82c6029ee441423308802a74">rot</a> = <a class="el" href="classhpsmc_1_1tools_1_1BeamCoords.html">BeamCoords</a>()</td></tr>
-<tr class="memdesc:a1db2ab3d82c6029ee441423308802a74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotate events into beam coordinates.  <br /></td></tr>
-<tr class="memitem:a6ad492ae3f3437963b8df4ab045165f1" id="r_a6ad492ae3f3437963b8df4ab045165f1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefee__gen__to__recon__job.html#a6ad492ae3f3437963b8df4ab045165f1">sample</a> = <a class="el" href="classhpsmc_1_1tools_1_1RandomSample.html">RandomSample</a>()</td></tr>
-<tr class="memdesc:a6ad492ae3f3437963b8df4ab045165f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sample events into new stdhep file.  <br /></td></tr>
-<tr class="memitem:abaa485babeb1ee67ebdaadec53822fe6" id="r_abaa485babeb1ee67ebdaadec53822fe6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefee__gen__to__recon__job.html#abaa485babeb1ee67ebdaadec53822fe6">slic</a> = <a class="el" href="classhpsmc_1_1tools_1_1SLIC.html">SLIC</a>(<a class="el" href="namespacefee__gen__to__recon__job.html#a5209ed8d981dc170e77bea159c5bbe48">nevents</a>=<a class="el" href="namespacefee__gen__to__recon__job.html#a5209ed8d981dc170e77bea159c5bbe48">nevents</a> + 1)</td></tr>
-<tr class="memdesc:abaa485babeb1ee67ebdaadec53822fe6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simulate events.  <br /></td></tr>
-<tr class="memitem:aaa7516918134a1698997111a8868161e" id="r_aaa7516918134a1698997111a8868161e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefee__gen__to__recon__job.html#aaa7516918134a1698997111a8868161e">space_events</a> = <a class="el" href="classhpsmc_1_1tools_1_1ExtractEventsWithHitAtHodoEcal.html">ExtractEventsWithHitAtHodoEcal</a>(event_interval=250, num_hodo_hits=0)</td></tr>
-<tr class="memdesc:aaa7516918134a1698997111a8868161e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Space signal events.  <br /></td></tr>
-<tr class="memitem:a1820b9438d6a7ae4a4995bb66c9aa1ab" id="r_a1820b9438d6a7ae4a4995bb66c9aa1ab"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefee__gen__to__recon__job.html#a1820b9438d6a7ae4a4995bb66c9aa1ab">readout</a> = <a class="el" href="classhpsmc_1_1tools_1_1JobManager.html">JobManager</a>(steering='readout')</td></tr>
-<tr class="memdesc:a1820b9438d6a7ae4a4995bb66c9aa1ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run simulated events in readout to generate triggers.  <br /></td></tr>
-<tr class="memitem:a6b8c91e3ce53f8874c33b1d8f3a406e1" id="r_a6b8c91e3ce53f8874c33b1d8f3a406e1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefee__gen__to__recon__job.html#a6b8c91e3ce53f8874c33b1d8f3a406e1">recon</a> = <a class="el" href="classhpsmc_1_1tools_1_1JobManager.html">JobManager</a>(steering='recon')</td></tr>
-<tr class="memdesc:a6b8c91e3ce53f8874c33b1d8f3a406e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run physics reconstruction.  <br /></td></tr>
+<tr class="memitem:a8a0876a7a3bd4e06783139518904a598" id="r_a8a0876a7a3bd4e06783139518904a598"><td class="memItemLeft" align="right" valign="top">str&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefee__gen__to__recon__job.html#a8a0876a7a3bd4e06783139518904a598">seed</a> = job.params['seed'] if 'seed' in job.params else 1</td></tr>
+<tr class="memdesc:a8a0876a7a3bd4e06783139518904a598"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-job random seed.  <br /></td></tr>
+<tr class="memitem:a1ca70ec7bd5d8da0785dbda3f518998b" id="r_a1ca70ec7bd5d8da0785dbda3f518998b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefee__gen__to__recon__job.html#a1ca70ec7bd5d8da0785dbda3f518998b">mdst</a> = <a class="el" href="classhpsmc_1_1tools_1_1ProcessMiniDst.html">ProcessMiniDst</a>(<a class="el" href="namespacefee__gen__to__recon__job.html#afde3b66b6b41bd008469f366fa756e54">inputs</a>=['beam_rot_sampled_filt_readout_recon.slcio'], outputs=['beam_rot_sampled_filt_readout_recon_minidst.root'], minidst_args=['-a'])</td></tr>
+<tr class="memdesc:a1ca70ec7bd5d8da0785dbda3f518998b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set persistency tags for output files.  <br /></td></tr>
 </table>
-</div><!-- contents -->
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>FEE (full-energy electron) generation to MiniDST. </p>
+<p>The year (beam energy, detector, steering files) is set in the job json.</p>
+<p>EGS5 beam -&gt; BeamCoords -&gt; RandomSample -&gt; SLIC -&gt; event spacing (250 bunches) -&gt; readout -&gt; recon -&gt; MiniDST. </p>
+
+<p class="definition">Definition in file <a class="el" href="fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
+</div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

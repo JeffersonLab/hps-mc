@@ -121,6 +121,10 @@ Variables</h2></td></tr>
 <tr class="memdesc:a1820b9438d6a7ae4a4995bb66c9aa1ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run simulated events in readout to generate triggers.  <br /></td></tr>
 <tr class="memitem:a6b8c91e3ce53f8874c33b1d8f3a406e1" id="r_a6b8c91e3ce53f8874c33b1d8f3a406e1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b8c91e3ce53f8874c33b1d8f3a406e1">recon</a> = <a class="el" href="classhpsmc_1_1tools_1_1JobManager.html">JobManager</a>(steering='recon')</td></tr>
 <tr class="memdesc:a6b8c91e3ce53f8874c33b1d8f3a406e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run physics reconstruction.  <br /></td></tr>
+<tr class="memitem:a8a0876a7a3bd4e06783139518904a598" id="r_a8a0876a7a3bd4e06783139518904a598"><td class="memItemLeft" align="right" valign="top">str&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a0876a7a3bd4e06783139518904a598">seed</a> = job.params['seed'] if 'seed' in job.params else 1</td></tr>
+<tr class="memdesc:a8a0876a7a3bd4e06783139518904a598"><td class="mdescLeft">&#160;</td><td class="mdescRight">Per-job random seed.  <br /></td></tr>
+<tr class="memitem:a1ca70ec7bd5d8da0785dbda3f518998b" id="r_a1ca70ec7bd5d8da0785dbda3f518998b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ca70ec7bd5d8da0785dbda3f518998b">mdst</a> = <a class="el" href="classhpsmc_1_1tools_1_1ProcessMiniDst.html">ProcessMiniDst</a>(<a class="el" href="#afde3b66b6b41bd008469f366fa756e54">inputs</a>=['beam_rot_sampled_filt_readout_recon.slcio'], outputs=['beam_rot_sampled_filt_readout_recon_minidst.root'], minidst_args=['-a'])</td></tr>
+<tr class="memdesc:a1ca70ec7bd5d8da0785dbda3f518998b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set persistency tags for output files.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Simulation of beam, beam signals in detector (using <a class="el" href="classhpsmc_1_1tools_1_1SLIC.html" title="Run the SLIC Geant4 simulation.">SLIC</a>), and readout. </p>
@@ -138,7 +142,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fee__gen__to__recon__job_8py_source.html#l00008">8</a> of file <a class="el" href="fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html#l00008">8</a> of file <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
 
 </div>
 </div>
@@ -156,7 +160,7 @@ Variables</h2></td></tr>
 
 <p>Generate beam. </p>
 
-<p class="definition">Definition at line <a class="el" href="fee__gen__to__recon__job_8py_source.html#l00019">19</a> of file <a class="el" href="fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html#l00019">19</a> of file <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
 
 </div>
 </div>
@@ -174,7 +178,26 @@ Variables</h2></td></tr>
 
 <p>Get job input file targets. </p>
 
-<p class="definition">Definition at line <a class="el" href="fee__gen__to__recon__job_8py_source.html#l00011">11</a> of file <a class="el" href="fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html#l00011">11</a> of file <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
+
+</div>
+</div>
+<a id="a1ca70ec7bd5d8da0785dbda3f518998b" name="a1ca70ec7bd5d8da0785dbda3f518998b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ca70ec7bd5d8da0785dbda3f518998b">&#9670;&#160;</a></span>mdst</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">mdst = <a class="el" href="classhpsmc_1_1tools_1_1ProcessMiniDst.html">ProcessMiniDst</a>(<a class="el" href="#afde3b66b6b41bd008469f366fa756e54">inputs</a>=['beam_rot_sampled_filt_readout_recon.slcio'], outputs=['beam_rot_sampled_filt_readout_recon_minidst.root'], minidst_args=['-a'])</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set persistency tags for output files. </p>
+<p>Run the job MiniDST from the recon file (make_mini_dst from [<a class="el" href="classhpsmc_1_1tools_1_1ProcessMiniDst.html" title="Run the make_mini_dst command on the input file.">ProcessMiniDst</a>] minidst_install_dir in .hpsmc) </p>
+
+<p class="definition">Definition at line <a class="el" href="fee__gen__to__recon__job_8py_source.html#l00054">54</a> of file <a class="el" href="fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
 
 </div>
 </div>
@@ -190,7 +213,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="fee__gen__to__recon__job_8py_source.html#l00014">14</a> of file <a class="el" href="fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html#l00014">14</a> of file <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
 
 </div>
 </div>
@@ -208,7 +231,7 @@ Variables</h2></td></tr>
 
 <p>Run simulated events in readout to generate triggers. </p>
 
-<p class="definition">Definition at line <a class="el" href="fee__gen__to__recon__job_8py_source.html#l00034">34</a> of file <a class="el" href="fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html#l00034">34</a> of file <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
 
 </div>
 </div>
@@ -226,7 +249,7 @@ Variables</h2></td></tr>
 
 <p>Run physics reconstruction. </p>
 
-<p class="definition">Definition at line <a class="el" href="fee__gen__to__recon__job_8py_source.html#l00037">37</a> of file <a class="el" href="fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html#l00037">37</a> of file <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
 
 </div>
 </div>
@@ -244,7 +267,7 @@ Variables</h2></td></tr>
 
 <p>Rotate events into beam coordinates. </p>
 
-<p class="definition">Definition at line <a class="el" href="fee__gen__to__recon__job_8py_source.html#l00022">22</a> of file <a class="el" href="fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html#l00022">22</a> of file <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
 
 </div>
 </div>
@@ -262,7 +285,26 @@ Variables</h2></td></tr>
 
 <p>Sample events into new stdhep file. </p>
 
-<p class="definition">Definition at line <a class="el" href="fee__gen__to__recon__job_8py_source.html#l00025">25</a> of file <a class="el" href="fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html#l00025">25</a> of file <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
+
+</div>
+</div>
+<a id="a8a0876a7a3bd4e06783139518904a598" name="a8a0876a7a3bd4e06783139518904a598"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a0876a7a3bd4e06783139518904a598">&#9670;&#160;</a></span>seed</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">str seed = job.params['seed'] if 'seed' in job.params else 1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Per-job random seed. </p>
+<p><a class="el" href="classhpsmc_1_1tools_1_1SLIC.html" title="Run the SLIC Geant4 simulation.">SLIC</a> does not read the job-param seed and would use seed 1 in every job. </p>
+
+<p class="definition">Definition at line <a class="el" href="fee__gen__to__recon__job_8py_source.html#l00024">24</a> of file <a class="el" href="fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
 
 </div>
 </div>
@@ -280,7 +322,7 @@ Variables</h2></td></tr>
 
 <p>Simulate events. </p>
 
-<p class="definition">Definition at line <a class="el" href="fee__gen__to__recon__job_8py_source.html#l00028">28</a> of file <a class="el" href="fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html#l00028">28</a> of file <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
 
 </div>
 </div>
@@ -298,7 +340,7 @@ Variables</h2></td></tr>
 
 <p>Space signal events. </p>
 
-<p class="definition">Definition at line <a class="el" href="fee__gen__to__recon__job_8py_source.html#l00031">31</a> of file <a class="el" href="fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html#l00031">31</a> of file <a class="el" href="archive_2fee__gen__to__recon__job_8py_source.html">fee_gen_to_recon_job.py</a>.</p>
 
 </div>
 </div>

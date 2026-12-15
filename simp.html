@@ -97,9 +97,9 @@ $(function(){initNavTree('simp.html','',''); });
   <div class="headertitle"><div class="title">Simp generation to reconstruction pipeline </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="md_examples_2simp_2simp"></a></p>
+<div class="textblock"><p><a class="anchor" id="md_examples_2archive_2simp_2simp"></a></p>
 <p>This is an example of how to use <a class="el" href="simp__job_8py.html" title="Simulation of SIMPs, detector signals, and readout, followed by reconstruction.">simp_job.py</a>. The job generates simps using MadGraph5, transforms the output from lhe to stdhep, rotates the events into beam coordinates, and runs slic to simulate the detector response. Lastly, pile-up is simulated as well as the detector readout before the reconstruction is run.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md43"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
 Job parameters</h3>
 <p>This table contains parameters special to the simp job. The general parameters are discussed on the <a class="el" href="examples.html">examples main page</a>.</p>
 <table class="markdownTable">
@@ -118,7 +118,7 @@ Job parameters</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">output_files  </td><td class="markdownTableBodyNone">signal and reco output slcio files  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md44"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md45"></a>
 Job template</h3>
 <p>This example includes a job template. The variables used in this template mostly have the same name and meaning as the job parameters above. Their values are set in <span class="tt">vars.json</span>. The <span class="tt">mkjobs.sh</span> script will create a set of jobs for 6 different dark rho masses which are specified in <span class="tt">vars.json</span>. </p>
 </div></div><!-- contents -->

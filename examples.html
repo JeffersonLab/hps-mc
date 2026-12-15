@@ -98,27 +98,32 @@ $(function(){initNavTree('examples.html','',''); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p><a class="anchor" id="md_examples_2examples__documentation"></a></p>
-<p>HPS-MC contains an extensive list of examples of running different components. These examples are designed to run on every machine that has a working installation of hps-mc. In addition to that, they should run relatively fast so that they allow new users to get a quick and extensive overview hps-mc and allow easy testing of functionality. Please see below for a list of all examples. The list contains links to the documentation of each example.</p>
-<ul>
-<li><a class="el" href="apgentoslic.html">A-prime generation to slic</a></li>
-<li><a class="el" href="beamcoords.html">Transformation to beam coordinates</a></li>
-<li><a class="el" href="beamgen.html">Beam generation</a></li>
-<li><a class="el" href="beamslic.html">Beam SLIC detector simulation</a></li>
-<li><a class="el" href="datacnv.html">Data conversion -- evio to lcio</a></li>
-<li><a class="el" href="dummy.html">dummy</a></li>
-<li><a class="el" href="feeslictorecon.html">FEE SLIC to reconstruction pipeline</a></li>
-<li><a class="el" href="hpstr.html">HPSTR</a></li>
-<li><a class="el" href="mollergen.html">Moller event generation</a></li>
-<li><a class="el" href="radgen.html">Radiative event generation</a></li>
-<li><a class="el" href="readoutrecon.html">Readout and reconstruction</a></li>
-<li><a class="el" href="runexamples.html">Run examples</a></li>
-<li><a class="el" href="simp.html">Simp generation to reconstruction pipeline</a></li>
-<li><a class="el" href="slictoanaMC.html">SLIC to analysis pipeline for MC data</a></li>
-<li><a class="el" href="tritrigbeam.html">Tritrig and beam files -- merge to reconstruction pipline</a></li>
-<li><a class="el" href="tritriggen.html">Tritrig event generation</a></li>
-<li><a class="el" href="tritrigslicfullchain.html">Tritrig pipeline -- generation to analysis</a></li>
-<li><a class="el" href="wabgensample.html">BH generation and sampling</a></li>
-</ul>
+<p>Each directory has one <span class="tt">job.json</span> for the job script of the same name in <span class="tt">python/jobs</span>:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">example  </th><th class="markdownTableHeadNone">sample  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">ap_gen_to_recon  </td><td class="markdownTableBodyNone">A' 100 MeV, 2021  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">ap_pulser_gen_to_recon  </td><td class="markdownTableBodyNone">A' 120 MeV + pulser overlay, 2021  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">tritrig_gen_to_recon  </td><td class="markdownTableBodyNone">tritrig, 2021  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">tritrig_pulser_gen_to_recon  </td><td class="markdownTableBodyNone">tritrig + pulser overlay, 2021  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">wab_gen_to_recon  </td><td class="markdownTableBodyNone">WAB, 2021  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">wab_pulser_gen_to_recon  </td><td class="markdownTableBodyNone">WAB + pulser overlay, 2021  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">bh_gen_to_recon  </td><td class="markdownTableBodyNone">Bethe-Heitler, 2021  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">bh_pulser_gen_to_recon  </td><td class="markdownTableBodyNone">Bethe-Heitler + pulser overlay, 2021  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">fee_gen_to_recon  </td><td class="markdownTableBodyNone">FEE (example json: 2019)  </td></tr>
+</table>
+<p>Run one with: </p><pre class="fragment">cd examples/tritrig_gen_to_recon
+hps-mc-job run tritrig_gen_to_recon job.json
+</pre><p>For the pulser jobs, set <span class="tt">pulser_file</span> in <span class="tt">job.json</span> to a pulser-data LCIO file first. The older examples are in <span class="tt">examples/archive</span>.</p>
 <h3 class="doxsection"><a class="anchor" id="params"></a>
 Job parameters</h3>
 <p>Each job in hps-mc is run with a <span class="tt">job.json</span> parameter list. These configuration files contain several parameters, the most common of which are explained below.</p>
@@ -150,7 +155,7 @@ Job parameters</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">run_number  </td><td class="markdownTableBodyNone">run number  </td></tr>
 </table>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
 Job template</h3>
 <p>Some examples include a job template (<span class="tt">job.json.tmpl</span>) and a script (<span class="tt">mkjobs.sh</span>) to create a <span class="tt">jobs.json</span> file that contains the configuration for multiple jobs. The template uses several variables that are defined in <span class="tt">vars.json</span>. There is a dedicated example directory for using the job template, <a class="el" href="jobtemplate.html">Job Template</a>. </p>
 </div></div><!-- contents -->
