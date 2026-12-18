@@ -15,4 +15,6 @@
 rundir=${LSCRATCH:-/tmp}/rad_mass_slice_${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}
 mkdir -p "$rundir"
 hps-mc-job run -i "$SLURM_ARRAY_TASK_ID" -d "$rundir" rad_gen jobs.json
+status=$?
 rm -rf "$rundir"
+exit $status
