@@ -26,7 +26,8 @@ the lepton. The emitted photons can be appended to the event as status-1 particl
 along the beam axis, a final-state photon collinear with its lepton.
 
 Q is the event's pair mass by default (max over e+e- pairings, or m(e-, gamma) when there is no e+),
-or a fixed value. eta_scale multiplies eta, for tuning on the FEE peak tail.
+or a fixed value. eta_scale (>= 0) multiplies eta, for tuning on the FEE peak tail; 0 switches the internal ISR/FSR
+emission off (the target straggling stays).
 
 The output is an LHE file with the same events in the same order; only the momenta change and photons
 may be appended. Truth tools that identify particles by position or by the particle count (nup), such
@@ -78,6 +79,8 @@ def sample_y(rng, e, form='kf'):
     'kf': propose y = U**(1/e) (density e y**(e-1)) and accept with probability
           1 - (2 - y) y**(1-e) / (2 (1 + 3e/4)), which is f / (c g) with c = 1 + 3e/4 and lies in [~0.5, 1].
     """
+    if e <= 0:
+        return 0.0  # eta_scale = 0: no internal emission
     while True:
         y = rng.random() ** (1.0 / e)
         if form == 'll':
@@ -142,6 +145,8 @@ def _fmt(p):
 
 def process(fin, fout, opts):
     """! Copy the LHE file, radiating every event. Returns (events, photons added)."""
+    if opts.eta_scale < 0:
+        raise ValueError('eta_scale must be >= 0 (0 switches the internal ISR/FSR emission off), got %g' % opts.eta_scale)
     rng = random.Random(opts.seed)
     nev = nph = 0
     with _open(fin, 'r') as src, _open(fout, 'w') as dst:
@@ -184,7 +189,7 @@ def parser():
     a.add_argument('--q-gev', type=float, default=None, help='fixed scale Q [GeV]; default: the event pair mass')
     a.add_argument('--structure', choices=('kf', 'll'), default='kf',
                    help='structure function: Kuraev-Fadin O(beta) (default) or leading log')
-    a.add_argument('--eta-scale', type=float, default=1.0, help='multiplies eta (tuning on the FEE tail)')
+    a.add_argument('--eta-scale', type=float, default=1.0, help='multiplies eta (tuning on the FEE tail); 0 = no internal emission')
     a.add_argument('--min-photon', type=float, default=1e-4, help='do not append photons below this energy [GeV]')
     return a
 
