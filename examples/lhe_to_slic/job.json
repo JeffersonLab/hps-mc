@@ -1,0 +1,29 @@
+{
+    "process": "rad",
+    "run_params": "3pt74",
+    "run_number": 14272,
+    "detector": "HPS_Run2021Pass1_v9_14272",
+    "beam_energy": 3740.0,
+    "target_thickness": 0.002,
+    "num_electrons": 1500,
+    "target_x": 0.0,
+    "target_y": 0.0,
+    "target_z": -1.1,
+    "beam_sigma_x": 0.055,
+    "beam_sigma_y": 0.045,
+    "beam_rot_x": 0.0,
+    "beam_rot_y": 0.0305,
+    "beam_rot_z": 0.0,
+    "disable_particle_table": false,
+    "add_lhe_truth": true,
+    "lhe_radiation": true,
+    "nevents": 10000,
+    "seed": 194000001,
+    "input_files": {
+        "../lhe_gen/output/lhe/rad_3pt74_m200_0001.lhe.gz": "rad.lhe.gz"
+    },
+    "output_files": {
+        "ptag:sim": "slic/rad_3pt74_m200_0001.slcio"
+    },
+    "output_dir": "output"
+}
