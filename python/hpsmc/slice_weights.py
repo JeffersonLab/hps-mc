@@ -20,7 +20,14 @@ radiated photons are not status 3):
   wab:     m(e-, gamma)
   rad:     max(m(e+, e-), m(e+, mu-)): the RAD LHE labels the recoil electron as a mu- (PDG 13); the status-3 copies
            keep that label, the status-1 particles are ordinary electrons.
-If the status-3 particles are missing, use the lower edge of the event's own piece (``SliceNorm.lo``) as s.
+AddLHETruth gives every root of the particle record its own copy of the LHE particles (RAD has two roots), so an
+event can carry identical copies; ``truth_s_from_p4`` counts each distinct particle once.
+
+If the status-3 particles are missing, ``truth_s`` returns None and the event cannot be stitched: because the pieces
+overlap, its weight depends on its true s, and no stand-in works. In particular the lower edge of the event's own piece
+(``SliceNorm.lo``) under-estimates s, so an inclusive event that really lies above a slice threshold would get the
+inclusive-only weight and be over-counted. Count such events and treat them explicitly (e.g. drop them consistently and
+quote the fraction); do not substitute a piece edge for s.
 
 Command line:
   hps-mc-slice-weights summary  <manifest.csv> [--files list.txt]          per-piece L and weight steps
@@ -92,7 +99,8 @@ class SliceNorm:
         return sorted((k[1] for k in self.L if k[0] == process), key=lambda pc: self.lo_MeV[(process, pc)])
 
     def lo(self, process, piece):
-        """Lower edge of a piece in MeV (use as s when the truth particles are missing)."""
+        """Lower edge of a piece in MeV (the generator cut of that piece). Not a substitute for a missing truth s:
+        see the module documentation."""
         return self.lo_MeV[(process, piece)]
 
     def lumi(self, process, s_MeV):
@@ -137,9 +145,22 @@ def _mass(a, b):
     return math.sqrt(max(e * e - x * x - y * y - z * z, 0.0))
 
 
+def _distinct(p4s, digits=9):
+    """The four-vectors with exact duplicates (same values to ``digits`` decimals) removed, in their original order."""
+    seen, out = set(), []
+    for p in p4s:
+        key = tuple(round(float(c), digits) for c in p)
+        if key not in seen:
+            seen.add(key)
+            out.append(p)
+    return out
+
+
 def truth_s_from_p4(process, gen3):
     """Truth s in MeV from status-3 four-vectors. ``gen3``: dict PDG -> list of (px, py, pz, E) in GeV.
-    Returns None if the needed particles are missing."""
+    Identical copies of a particle (AddLHETruth writes one set per root of the particle record, and RAD has two roots,
+    both of which can survive readout) are counted once. Returns None if the needed particles are missing."""
+    gen3 = {pdg: _distinct(p4s) for pdg, p4s in gen3.items()}
     em, ep, mu, ga = gen3.get(11, []), gen3.get(-11, []), gen3.get(13, []), gen3.get(22, [])
     if process == 'tritrig':
         if len(ep) != 1 or len(em) != 2:

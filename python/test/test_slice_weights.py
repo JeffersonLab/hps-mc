@@ -34,6 +34,20 @@ class TestSliceWeights(unittest.TestCase):
         self.assertAlmostEqual(truth_s_from_p4('wab', {11: [ep], 22: [em]}), 200.0)
         self.assertIsNone(truth_s_from_p4('tritrig', {-11: [ep], 11: [em]}))
 
+    def test_truth_s_duplicate_root_copies(self):
+        # RAD: AddLHETruth writes one full set per root (623 recoil, 622 pair); both trees can survive readout
+        ep, em, mu = (0, 0, 0.1, 0.1), (0, 0, -0.1, 0.1), (0.01, 0, 0.5, 0.5001)
+        one = {-11: [ep], 11: [em], 13: [mu]}
+        two = {-11: [ep, ep], 11: [em, em], 13: [mu, mu]}
+        self.assertIsNotNone(truth_s_from_p4('rad', one))
+        self.assertAlmostEqual(truth_s_from_p4('rad', two), truth_s_from_p4('rad', one))
+        # tritrig: duplicated copies of e+ and both e- still give one e+ and two distinct e-
+        em2 = (0.02, 0, 0.3, 0.3007)
+        self.assertAlmostEqual(truth_s_from_p4('tritrig', {-11: [ep, ep], 11: [em, em2, em, em2]}),
+                               truth_s_from_p4('tritrig', {-11: [ep], 11: [em, em2]}))
+        # two genuinely different e+ are not merged
+        self.assertIsNone(truth_s_from_p4('rad', {-11: [ep, (0, 0, 0.2, 0.2)], 11: [em], 13: [mu]}))
+
 
 if __name__ == '__main__':
     unittest.main()
