@@ -189,5 +189,6 @@
   100.0	= xthetayfmax   # max y angle for photon
 
   0.0	= eftot         # minimum total energy of electron and photon
-  100.0	= mmffmax       # minimum invariant mass of electron and photon
+  -1.0	= mmff          # minimum invariant mass of electron and photon, -1 = no limit
+  100.0	= mmffmax       # maximum invariant mass of electron and photon
   0.0	= efrat         # min. ratio Emin/Emax of electron and photon

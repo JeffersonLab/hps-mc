@@ -1661,6 +1661,10 @@ class RunCardLO(RunCard):
         self.add_param("mmeemax", 100.0)
         self.add_param("thetaratiomin", 0.0)
         self.add_param("thetaratiomax", 100.0)
+        # slicing cuts over both e+e- pairings (defaults: disabled)
+        self.add_param("mmaxeemin", 0.0)
+        self.add_param("mmaxeemax", -1.0)
+        self.add_param("esummaxmin", 0.0)
         #pt cut
         self.add_param("ptj", 20.0, cut=True)
         self.add_param("ptb", 0.0, cut=True)

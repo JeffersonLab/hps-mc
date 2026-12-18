@@ -1,0 +1,28 @@
+{
+    "detector": "HPS_Run2021Pass1_v9_14272",
+    "run_number": 14272,
+    "year": 2021,
+    "is_data": 0,
+    "tracking": "KF",
+    "nevents": -1,
+    "seed": 196000100,
+    "steering_files": {
+        "overlay": "/org/hps/steering/readout/Overlay.lcsim",
+        "readout": "/org/hps/steering/readout/PhysicsRun2021TrigSinglesWithPulserDataMerging.lcsim",
+        "recon": "/org/hps/steering/recon/PhysicsRun2021MCRecon_KF_WithSpacing_pass5_physics_HitSmear_HitKill_14272.lcsim"
+    },
+    "config_files": {"cnv": "recoTuple_cfg.py"},
+    "filter_event_interval": 250,
+    "filter_no_cuts": true,
+    "filter_nevents_read": -1,
+    "filter_nevents_write": -1,
+    "input_files": {
+        "../lhe_to_slic/output/slic/rad_3pt74_m200_0001.slcio": "signal_1.slcio",
+        "/path/to/pulser_skim_14272.slcio": "pulser.slcio"
+    },
+    "output_files": {
+        "ptag:recon": "recon/rad_3pt74_m200_0001_recon.slcio",
+        "ptag:ntuple": "recon/rad_3pt74_m200_0001_recon.root"
+    },
+    "output_dir": "output"
+}

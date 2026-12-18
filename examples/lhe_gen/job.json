@@ -1,0 +1,11 @@
+{
+    "process": "RAD",
+    "run_params": "3pt74",
+    "nevents": 10000,
+    "seed": 193000100,
+    "run_card_overrides": {"mmaxeemin": 0.2},
+    "output_files": {
+        "ptag:lhe": "lhe/rad_3pt74_m200_0001.lhe.gz"
+    },
+    "output_dir": "output"
+}

@@ -111,6 +111,9 @@
  1.0 = eltotsp       ! min total E for l+ & at least one l-
  0.01 = mmllminsp    ! min invariant mass for at least one l+l- pair
  100.0 = mmllmaxsp   ! max invariant mass for at least one l+l- pair
+ 0.0 = mmaxeemin      ! min of max(m(e+e-), m(e+mu-)) (slicing)
+ -1.0 = mmaxeemax     ! max of max(m(e+e-), m(e+mu-)), -1 = no limit (slicing)
+ 0.0 = esummaxmin     ! min of max(E(e+)+E(e-), E(e+)+E(mu-)) (slicing)
  0.0 = thetalminsp   ! min angle (radial direction) for l+ and at least one l-
  100.0 = thetalmaxsp ! max angle (radial direction) for l+ and at least one l-
  0.0 = thetaxlminsp  ! min angle (x direction) for l+ and at least one l-

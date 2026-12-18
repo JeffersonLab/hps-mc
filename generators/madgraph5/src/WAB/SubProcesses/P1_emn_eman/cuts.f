@@ -59,6 +59,9 @@ C
       logical xgoodf,passphoton
       Real*8 efRatVal
       integer jf
+      ! electron-photon pair cuts (mmff, mmffmax, eftot)
+      integer jwe, jwa
+      real*8 mwab
 
       real*8 pboost(0:3), plab(0:3, nexternal)
 C
@@ -450,6 +453,37 @@ c...  Check: were inclusive criteria satisfied?
          if(debug) write(*,*) "no photon in accpetance -> fails"
          passcuts=.false.
          return
+      endif
+
+c...  Electron-photon pair cuts. The pair block inside the loop above only
+c...  runs for a second photon, which e- N > e- a N never has, so mmff and
+c...  eftot were never applied there. Apply them (and mmffmax) here:
+c...    mmff < m(e-,a) < mmffmax (if >= 0),  E(e-)+E(a) > eftot
+      if(mmff.gt.0d0 .or. mmffmax.ge.0d0 .or. eftot.gt.0d0) then
+         jwe=0
+         jwa=0
+         do i=nincoming+1,nexternal
+            if(is_a_l(i)) jwe=i
+            if(is_a_a(i)) jwa=i
+         enddo
+         if(jwe.gt.0 .and. jwa.gt.0) then
+            mwab=dSqrt(max(Sumdot(plab(0,jwe),plab(0,jwa),+1d0),0d0))
+            if(mwab.lt.mmff) then
+               if(debug) write(*,*) "m(e,a) too small -> fails"
+               passcuts=.false.
+               return
+            endif
+            if(mmffmax.ge.0d0 .and. mwab.gt.mmffmax) then
+               if(debug) write(*,*) "m(e,a) too large -> fails"
+               passcuts=.false.
+               return
+            endif
+            if(plab(0,jwe)+plab(0,jwa).lt.eftot) then
+               if(debug) write(*,*) "E(e)+E(a) too small -> fails"
+               passcuts=.false.
+               return
+            endif
+         endif
       endif
 
  777  continue

@@ -5,11 +5,14 @@ C
      $     , thetaxlminsp, thetaxlmaxsp, thetaylminsp, thetaylmaxsp
      $     , thetalmins, thetalmaxs, thetaxlmins, thetaxlmaxs
      $     , thetaylmins, thetaylmaxs, elmins, elmaxs
+c     slicing cuts over both e+ pairings (with e- and with the recoil mu-)
+      real*8 mmaxeemin, mmaxeemax, esummaxmin
       COMMON /TO_FT_CUTS/
      $     elminsp, elmaxsp, eltotsp, mmllminsp, mmllmaxsp, thetalminsp, thetalmaxsp
      $     , thetaxlminsp, thetaxlmaxsp, thetaylminsp, thetaylmaxsp
      $     , thetalmins, thetalmaxs, thetaxlmins, thetaxlmaxs
      $     , thetaylmins, thetaylmaxs, elmins, elmaxs
+     $     , mmaxeemin, mmaxeemax, esummaxmin
 
 C
 C     AUTOMATIC CUTS

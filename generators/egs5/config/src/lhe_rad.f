@@ -72,6 +72,10 @@ c need long integer to generate 10^9
       character*6 evhead / '<event' /
       integer nup,idup,istup,mothup(2),icolup(2)
       real*8 pup(5)
+c     PDG ID and status of every LHE line of the event, to tag photons by their mother
+      integer MXLHE
+      parameter (MXLHE=500)
+      integer nup0,kup,idl(MXLHE),istl(MXLHE),mo
 
       integer istream,lok
 
@@ -281,12 +285,19 @@ c     reset stdhep, place vertex
       zi=w8*zi
 
       read(4,*,end=999) nup
+      nup0 = nup
 c     loop through particles
  68   if (nup.eq.0) goto 51
       read(4,*,end=999) idup,istup,mothup,icolup,pup
       nup=nup-1
+      kup = nup0 - nup
+      if (kup.le.MXLHE) then
+              idl(kup) = idup
+              istl(kup) = istup
+      end if
 
 c     reject non-final particles, non-EGS particles
+c     latch 1 = pair (e+ e-), 0 = recoil (the LHE labels it mu-); AddMotherFullTruth uses it as the mother tag
       if (istup.ne.1) goto 68
       if (idup.eq.11) then
               iqi=-1
@@ -297,6 +308,16 @@ c     reject non-final particles, non-EGS particles
       else if (idup.eq.13) then
               iqi=-1
               latchi = 0
+      else if (idup.eq.22) then
+c             photon added by hpsmc.lhe_radiate: final-state radiation of a pair lepton belongs to the pair,
+c             photons from the beam (ISR) or the recoil to the recoil
+              iqi=0
+              latchi = 0
+              mo = mothup(1)
+              if ((mo.ge.1).and.(mo.lt.kup).and.(mo.le.MXLHE)) then
+                      if ((istl(mo).eq.1).and.(abs(idl(mo)).eq.11))
+     *                    latchi = 1
+              end if
       else
               goto 68
       end if
