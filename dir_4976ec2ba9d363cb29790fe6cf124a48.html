@@ -189,13 +189,28 @@ Files</h2></td></tr>
 <tr class="memitem:wab_5Fgen_5Fsample_5Fjob_2Epy" id="r_wab_5Fgen_5Fsample_5Fjob_2Epy"><td class="memItemLeft" align="right" valign="top"><a href="python_2jobs_2archive_2wab__gen__sample__job_8py_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="python_2jobs_2archive_2wab__gen__sample__job_8py.html">wab_gen_sample_job.py</a></td></tr>
 <tr class="memdesc:python_2jobs_2archive_2wab__gen__sample__job_8py"><td class="mdescLeft">&#160;</td><td class="mdescRight">Python script for generating sampled WAB events in StdHep format from an input LHE file. <br /></td></tr>
 <tr class="memitem:wab_5Fgen_5Fto_5Fslic_5Fjob_2Epy" id="r_wab_5Fgen_5Fto_5Fslic_5Fjob_2Epy"><td class="memItemLeft" align="right" valign="top"><a href="wab__gen__to__slic__job_8py_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="wab__gen__to__slic__job_8py.html">wab_gen_to_slic_job.py</a></td></tr>
+<tr class="memitem:wab_5Flhe_5Fto_5Fslic_5Fjob_2Epy" id="r_wab_5Flhe_5Fto_5Fslic_5Fjob_2Epy"><td class="memItemLeft" align="right" valign="top"><a href="wab__lhe__to__slic__job_8py_source.html"><span class="icondoc"><div class="doc-icon"></div></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="wab__lhe__to__slic__job_8py.html">wab_lhe_to_slic_job.py</a></td></tr>
+<tr class="memdesc:wab__lhe__to__slic__job_8py"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wide-angle bremsstrahlung (WAB) events from a pre-generated LHE file through SLIC. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Archived job scripts</h1>
 <p>Older job scripts, kept for reference. They are not maintained and some are known to be incomplete (for example, readout stops after <span class="tt">nevents</span> bunches, or SLIC runs with seed 1 in every job).</p>
 <p><span class="tt">hps-mc-job</span> finds scripts by name only in <span class="tt">python/jobs</span>, so these must be given by path: </p><pre class="fragment">hps-mc-job run $HPSMC_DIR/lib/python/jobs/archive/&lt;name&gt;_job.py job.json
-</pre> </div><!-- contents -->
+</pre><p>The staged LHE production scripts are replaced by maintained ones in <span class="tt">python/jobs</span> that give the same results:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">archived script  </th><th class="markdownTableHeadNone">replacement  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="tritrig__prep__and__slic__job_8py.html" title="Add mother particle information to tritrig events and rotate them into beam coordinates before simula...">tritrig_prep_and_slic_job.py</a></span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="lhe__to__slic__job_8py.html" title="Pre-generated LHE events (tritrig, WAB or RAD) through SLIC.">lhe_to_slic_job.py</a></span> with <span class="tt">"process": "tritrig"</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="wab__lhe__to__slic__job_8py.html" title="Wide-angle bremsstrahlung (WAB) events from a pre-generated LHE file through SLIC.">wab_lhe_to_slic_job.py</a></span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="lhe__to__slic__job_8py.html" title="Pre-generated LHE events (tritrig, WAB or RAD) through SLIC.">lhe_to_slic_job.py</a></span> with <span class="tt">"process": "wab"</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="rad__lhe__to__slic__job_8py.html" title="Radiative (rad) events from a pre-generated LHE file through SLIC.">rad_lhe_to_slic_job.py</a></span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="lhe__to__slic__job_8py.html" title="Pre-generated LHE events (tritrig, WAB or RAD) through SLIC.">lhe_to_slic_job.py</a></span> with <span class="tt">"process": "rad"</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt"><a class="el" href="signal__pulser__overlay__to__recon__job_8py.html" title="Overlay MC with pulser data (evio or slcio) and run readout + reconstruction.">signal_pulser_overlay_to_recon_job.py</a></span>  </td><td class="markdownTableBodyNone"><span class="tt"><a class="el" href="slic__pulser__to__recon__job_8py.html" title="Overlay SLIC events with pulser data, then readout, reconstruction and conversion to an hpstr ntuple.">slic_pulser_to_recon_job.py</a></span>  </td></tr>
+</table>
+</div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>

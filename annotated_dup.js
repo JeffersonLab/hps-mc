@@ -64,6 +64,9 @@ var annotated_dup =
       [ "run_params", "namespacehpsmc_1_1run__params.html", [
         [ "RunParameters", "classhpsmc_1_1run__params_1_1RunParameters.html", "classhpsmc_1_1run__params_1_1RunParameters" ]
       ] ],
+      [ "slice_weights", "namespacehpsmc_1_1slice__weights.html", [
+        [ "SliceNorm", "classhpsmc_1_1slice__weights_1_1SliceNorm.html", "classhpsmc_1_1slice__weights_1_1SliceNorm" ]
+      ] ],
       [ "tools", "namespacehpsmc_1_1tools.html", [
         [ "SLIC", "classhpsmc_1_1tools_1_1SLIC.html", "classhpsmc_1_1tools_1_1SLIC" ],
         [ "SQLiteProc", "classhpsmc_1_1tools_1_1SQLiteProc.html", "classhpsmc_1_1tools_1_1SQLiteProc" ],
@@ -78,6 +81,7 @@ var annotated_dup =
         [ "DisplaceUni", "classhpsmc_1_1tools_1_1DisplaceUni.html", "classhpsmc_1_1tools_1_1DisplaceUni" ],
         [ "AddMother", "classhpsmc_1_1tools_1_1AddMother.html", "classhpsmc_1_1tools_1_1AddMother" ],
         [ "AddMotherFullTruth", "classhpsmc_1_1tools_1_1AddMotherFullTruth.html", "classhpsmc_1_1tools_1_1AddMotherFullTruth" ],
+        [ "AddLHETruth", "classhpsmc_1_1tools_1_1AddLHETruth.html", "classhpsmc_1_1tools_1_1AddLHETruth" ],
         [ "MergePoisson", "classhpsmc_1_1tools_1_1MergePoisson.html", "classhpsmc_1_1tools_1_1MergePoisson" ],
         [ "MergeFiles", "classhpsmc_1_1tools_1_1MergeFiles.html", "classhpsmc_1_1tools_1_1MergeFiles" ],
         [ "StdHepCount", "classhpsmc_1_1tools_1_1StdHepCount.html", "classhpsmc_1_1tools_1_1StdHepCount" ],
@@ -86,6 +90,7 @@ var annotated_dup =
         [ "FilterBunches", "classhpsmc_1_1tools_1_1FilterBunches.html", "classhpsmc_1_1tools_1_1FilterBunches" ],
         [ "ExtractEventsWithHitAtHodoEcal", "classhpsmc_1_1tools_1_1ExtractEventsWithHitAtHodoEcal.html", "classhpsmc_1_1tools_1_1ExtractEventsWithHitAtHodoEcal" ],
         [ "Unzip", "classhpsmc_1_1tools_1_1Unzip.html", "classhpsmc_1_1tools_1_1Unzip" ],
+        [ "LHERadiate", "classhpsmc_1_1tools_1_1LHERadiate.html", "classhpsmc_1_1tools_1_1LHERadiate" ],
         [ "LCIODumpEvent", "classhpsmc_1_1tools_1_1LCIODumpEvent.html", "classhpsmc_1_1tools_1_1LCIODumpEvent" ],
         [ "LHECount", "classhpsmc_1_1tools_1_1LHECount.html", "classhpsmc_1_1tools_1_1LHECount" ],
         [ "TarFiles", "classhpsmc_1_1tools_1_1TarFiles.html", "classhpsmc_1_1tools_1_1TarFiles" ],
@@ -108,6 +113,7 @@ var annotated_dup =
         [ "TestEventGenerator", "classtest_1_1test__generators_1_1TestEventGenerator.html", "classtest_1_1test__generators_1_1TestEventGenerator" ],
         [ "TestEGS5", "classtest_1_1test__generators_1_1TestEGS5.html", "classtest_1_1test__generators_1_1TestEGS5" ],
         [ "test_MG", "classtest_1_1test__generators_1_1test__MG.html", "classtest_1_1test__generators_1_1test__MG" ],
+        [ "test_MG_run_card", "classtest_1_1test__generators_1_1test__MG__run__card.html", "classtest_1_1test__generators_1_1test__MG__run__card" ],
         [ "test_MG4", "classtest_1_1test__generators_1_1test__MG4.html", "classtest_1_1test__generators_1_1test__MG4" ],
         [ "test_MG5", "classtest_1_1test__generators_1_1test__MG5.html", "classtest_1_1test__generators_1_1test__MG5" ]
       ] ],
@@ -117,11 +123,17 @@ var annotated_dup =
         [ "TestJobScriptDatabase", "classtest_1_1test__job_1_1TestJobScriptDatabase.html", "classtest_1_1test__job_1_1TestJobScriptDatabase" ],
         [ "TestJob", "classtest_1_1test__job_1_1TestJob.html", "classtest_1_1test__job_1_1TestJob" ]
       ] ],
+      [ "test_lhe_radiate", "namespacetest_1_1test__lhe__radiate.html", [
+        [ "TestLHERadiate", "classtest_1_1test__lhe__radiate_1_1TestLHERadiate.html", "classtest_1_1test__lhe__radiate_1_1TestLHERadiate" ]
+      ] ],
       [ "test_parameter_patterns", "namespacetest_1_1test__parameter__patterns.html", [
         [ "TestParameterPatterns", "classtest_1_1test__parameter__patterns_1_1TestParameterPatterns.html", "classtest_1_1test__parameter__patterns_1_1TestParameterPatterns" ]
       ] ],
       [ "test_run_params", "namespacetest_1_1test__run__params.html", [
         [ "TestRunParams", "classtest_1_1test__run__params_1_1TestRunParams.html", "classtest_1_1test__run__params_1_1TestRunParams" ]
+      ] ],
+      [ "test_slice_weights", "namespacetest_1_1test__slice__weights.html", [
+        [ "TestSliceWeights", "classtest_1_1test__slice__weights_1_1TestSliceWeights.html", "classtest_1_1test__slice__weights_1_1TestSliceWeights" ]
       ] ],
       [ "test_tools_hpstr", "namespacetest_1_1test__tools__hpstr.html", [
         [ "TestHPSTR", "classtest_1_1test__tools__hpstr_1_1TestHPSTR.html", "classtest_1_1test__tools__hpstr_1_1TestHPSTR" ]
@@ -165,8 +177,12 @@ var annotated_dup =
         [ "TestDisplaceUni", "classtest_1_1test__tools__stdheptools_1_1TestDisplaceUni.html", "classtest_1_1test__tools__stdheptools_1_1TestDisplaceUni" ],
         [ "TestAddMother", "classtest_1_1test__tools__stdheptools_1_1TestAddMother.html", "classtest_1_1test__tools__stdheptools_1_1TestAddMother" ],
         [ "TestMotherFullTruth", "classtest_1_1test__tools__stdheptools_1_1TestMotherFullTruth.html", "classtest_1_1test__tools__stdheptools_1_1TestMotherFullTruth" ],
+        [ "TestAddLHETruth", "classtest_1_1test__tools__stdheptools_1_1TestAddLHETruth.html", "classtest_1_1test__tools__stdheptools_1_1TestAddLHETruth" ],
         [ "TestMergePoisson", "classtest_1_1test__tools__stdheptools_1_1TestMergePoisson.html", "classtest_1_1test__tools__stdheptools_1_1TestMergePoisson" ],
         [ "TestMergeFiles", "classtest_1_1test__tools__stdheptools_1_1TestMergeFiles.html", "classtest_1_1test__tools__stdheptools_1_1TestMergeFiles" ]
+      ] ],
+      [ "test_tools_unzip", "namespacetest_1_1test__tools__unzip.html", [
+        [ "TestUnzip", "classtest_1_1test__tools__unzip_1_1TestUnzip.html", "classtest_1_1test__tools__unzip_1_1TestUnzip" ]
       ] ]
     ] ],
     [ "stdhep_entry", "structstdhep__entry.html", "structstdhep__entry" ],

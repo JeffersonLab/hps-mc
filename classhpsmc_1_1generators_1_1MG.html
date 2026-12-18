@@ -126,6 +126,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a25bf0120b1ee699bbe65804685abaef0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return optional parameters.  <br /></td></tr>
 <tr class="memitem:a1a80d5b5f2e4edfff91172da3a65b4fd" id="r_a1a80d5b5f2e4edfff91172da3a65b4fd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a80d5b5f2e4edfff91172da3a65b4fd">make_run_card</a> (self, <a class="el" href="#a60848ecad86e58026c8e857602fa4ebc">run_card</a>)</td></tr>
 <tr class="memdesc:a1a80d5b5f2e4edfff91172da3a65b4fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make run card.  <br /></td></tr>
+<tr class="memitem:a8d25db8b1258eb27eb9fa9f60043cb70" id="r_a8d25db8b1258eb27eb9fa9f60043cb70"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d25db8b1258eb27eb9fa9f60043cb70">apply_run_card_overrides</a> (self, data, overrides)</td></tr>
+<tr class="memdesc:a8d25db8b1258eb27eb9fa9f60043cb70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Override values of existing run card parameters in place.  <br /></td></tr>
 <tr class="memitem:a4bd50045307cbc1ff4d965820e336961" id="r_a4bd50045307cbc1ff4d965820e336961"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4bd50045307cbc1ff4d965820e336961">make_param_card</a> (self, <a class="el" href="#a388e33b4fc329f462cd81c19b94d32af">param_card</a>)</td></tr>
 <tr class="memdesc:a4bd50045307cbc1ff4d965820e336961"><td class="mdescLeft">&#160;</td><td class="mdescRight">Make parameter card.  <br /></td></tr>
 <tr class="memitem:ace89847533ffa77c07a4a1447e85a6ba" id="r_ace89847533ffa77c07a4a1447e85a6ba"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace89847533ffa77c07a4a1447e85a6ba">cmd_args</a> (self)</td></tr>
@@ -179,6 +181,8 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a56cc530de1c0ed23f4358138d1d9f5af"><td class="mdescLeft">&#160;</td><td class="mdescRight">average dark fermion mass when running idm  <br /></td></tr>
 <tr class="memitem:adbc06e706c5e3c2188defb7f8076da67" id="r_adbc06e706c5e3c2188defb7f8076da67"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adbc06e706c5e3c2188defb7f8076da67">dmchi</a> = None</td></tr>
 <tr class="memdesc:adbc06e706c5e3c2188defb7f8076da67"><td class="mdescLeft">&#160;</td><td class="mdescRight">difference between dark fermion masses when running idm  <br /></td></tr>
+<tr class="memitem:ab0c575f72f270c326813967ec0eadaaf" id="r_ab0c575f72f270c326813967ec0eadaaf"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0c575f72f270c326813967ec0eadaaf">run_card_overrides</a> = None</td></tr>
+<tr class="memdesc:ab0c575f72f270c326813967ec0eadaaf"><td class="mdescLeft">&#160;</td><td class="mdescRight">optional dict of run card parameters to override, e.g.  <br /></td></tr>
 <tr class="memitem:ac47eb9c8c41084fabf05bc1b1aad1204" id="r_ac47eb9c8c41084fabf05bc1b1aad1204"><td class="memItemLeft" align="right" valign="top">list&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac47eb9c8c41084fabf05bc1b1aad1204">event_types</a> = kwargs['event_types']</td></tr>
 <tr class="memdesc:ac47eb9c8c41084fabf05bc1b1aad1204"><td class="mdescLeft">&#160;</td><td class="mdescRight">event types: weighted or unweighted  <br /></td></tr>
 <tr class="memitem:a60848ecad86e58026c8e857602fa4ebc" id="r_a60848ecad86e58026c8e857602fa4ebc"><td class="memItemLeft" align="right" valign="top">str&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a60848ecad86e58026c8e857602fa4ebc">run_card</a> = &quot;run_card_&quot; + self.run_params + &quot;.dat&quot;</td></tr>
@@ -237,6 +241,44 @@ Optional parameters are: <b>seed</b>, <b>param_card</b>, <b>apmass</b>, <b>map</
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a8d25db8b1258eb27eb9fa9f60043cb70" name="a8d25db8b1258eb27eb9fa9f60043cb70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d25db8b1258eb27eb9fa9f60043cb70">&#9670;&#160;</a></span>apply_run_card_overrides()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">apply_run_card_overrides </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>data</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>overrides</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Override values of existing run card parameters in place. </p>
+<p>Lines have the form 'value = name ! comment'. Only parameters already present in the run card can be overridden; an unknown name raises an exception so that a typo cannot silently leave a cut unset.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">data</td><td>list of run card lines (modified in place) </td></tr>
+    <tr><td class="paramname">overrides</td><td>dict of parameter name -&gt; new value </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00310">310</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
+
+</div>
+</div>
 <a id="ace89847533ffa77c07a4a1447e85a6ba" name="ace89847533ffa77c07a4a1447e85a6ba"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ace89847533ffa77c07a4a1447e85a6ba">&#9670;&#160;</a></span>cmd_args()</h2>
 
@@ -256,7 +298,7 @@ Optional parameters are: <b>seed</b>, <b>param_card</b>, <b>apmass</b>, <b>map</
 
 <p>Reimplemented from <a class="el" href="classhpsmc_1_1component_1_1Component.html#ace89847533ffa77c07a4a1447e85a6ba">Component</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00334">334</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00369">369</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
 
 </div>
 </div>
@@ -298,7 +340,7 @@ Optional parameters are: <b>seed</b>, <b>param_card</b>, <b>apmass</b>, <b>map</
 
 <p>Reimplemented in <a class="el" href="classhpsmc_1_1generators_1_1MG4.html#a07253cf7370ec88c6ba44459569fb506">MG4</a>, and <a class="el" href="classhpsmc_1_1generators_1_1MG5.html#a07253cf7370ec88c6ba44459569fb506">MG5</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00338">338</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00373">373</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
 
 </div>
 </div>
@@ -323,7 +365,7 @@ Optional parameters are: <b>seed</b>, <b>param_card</b>, <b>apmass</b>, <b>map</
 
 <p>Make parameter card. </p>
 
-<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00304">304</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00339">339</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
 
 </div>
 </div>
@@ -348,7 +390,7 @@ Optional parameters are: <b>seed</b>, <b>param_card</b>, <b>apmass</b>, <b>map</
 
 <p>Make run card. </p>
 
-<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00285">285</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00288">288</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
 
 </div>
 </div>
@@ -368,11 +410,11 @@ Optional parameters are: <b>seed</b>, <b>param_card</b>, <b>apmass</b>, <b>map</
 </div><div class="memdoc">
 
 <p>Return optional parameters. </p>
-<p>Optional parameters are: <b>seed</b>, <b>param_card</b>, <b>apmass</b>, <b>map</b>, <b>mpid</b>, <b>mrhod</b>, <b>Map</b>, <b>mchi</b>, <b>dmchi</b> </p>
+<p>Optional parameters are: <b>seed</b>, <b>param_card</b>, <b>apmass</b>, <b>map</b>, <b>mpid</b>, <b>mrhod</b>, <b>Map</b>, <b>mchi</b>, <b>dmchi</b>, <b>run_card_overrides</b> </p>
 
 <p>Reimplemented from <a class="el" href="classhpsmc_1_1component_1_1Component.html#a25bf0120b1ee699bbe65804685abaef0">Component</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00274">274</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00276">276</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
 
 </div>
 </div>
@@ -395,7 +437,7 @@ Optional parameters are: <b>seed</b>, <b>param_card</b>, <b>apmass</b>, <b>map</
 
 <p>Reimplemented from <a class="el" href="classhpsmc_1_1component_1_1Component.html#a18d70b0e156913af9d3e6a5d70370e67">Component</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00251">251</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00253">253</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
 
 </div>
 </div>
@@ -419,7 +461,7 @@ Optional parameters are: <b>seed</b>, <b>param_card</b>, <b>apmass</b>, <b>map</
 
 <p>Reimplemented from <a class="el" href="classhpsmc_1_1generators_1_1EventGenerator.html#a4fcbe03feef0ad109f592cecf3b95bad">EventGenerator</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00266">266</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00268">268</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
 
 </div>
 </div>
@@ -446,7 +488,7 @@ Optional parameters are: <b>seed</b>, <b>param_card</b>, <b>apmass</b>, <b>map</
 
 <p>Reimplemented from <a class="el" href="classhpsmc_1_1component_1_1Component.html#a78c0531fd5e21469732d00d9ea4bfec1">Component</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00260">260</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00262">262</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
 
 </div>
 </div>
@@ -471,7 +513,7 @@ Optional parameters are: <b>seed</b>, <b>param_card</b>, <b>apmass</b>, <b>map</
 
 <p>Reimplemented in <a class="el" href="classhpsmc_1_1generators_1_1MG4.html#a55917f1c1705cff6027de163d6822f8a">MG4</a>, and <a class="el" href="classhpsmc_1_1generators_1_1MG5.html#a55917f1c1705cff6027de163d6822f8a">MG5</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00351">351</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00386">386</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
 
 </div>
 </div>
@@ -527,7 +569,7 @@ Optional parameters are: <b>seed</b>, <b>param_card</b>, <b>apmass</b>, <b>map</
 
 <p>event types: weighted or unweighted </p>
 
-<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00245">245</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00247">247</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
 
 </div>
 </div>
@@ -671,7 +713,26 @@ Optional parameters are: <b>seed</b>, <b>param_card</b>, <b>apmass</b>, <b>map</
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00263">263</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
+<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00265">265</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
+
+</div>
+</div>
+<a id="ab0c575f72f270c326813967ec0eadaaf" name="ab0c575f72f270c326813967ec0eadaaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0c575f72f270c326813967ec0eadaaf">&#9670;&#160;</a></span>run_card_overrides</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">run_card_overrides = None</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>optional dict of run card parameters to override, e.g. </p>
+<p>{"mmll": 0.2, "mmllmax": 0.3} </p>
+
+<p class="definition">Definition at line <a class="el" href="generators_8py_source.html#l00243">243</a> of file <a class="el" href="generators_8py_source.html">generators.py</a>.</p>
 
 </div>
 </div>

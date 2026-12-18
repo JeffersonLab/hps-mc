@@ -8,7 +8,8 @@ var searchData=
   ['simp_5fjob_5',['simp_job',['../namespacesimp__job.html',1,'']]],
   ['slic_5fgps_5fto_5fana_5fjob_6',['slic_gps_to_ana_job',['../namespaceslic__gps__to__ana__job.html',1,'']]],
   ['slic_5fjob_7',['slic_job',['../namespaceslic__job.html',1,'']]],
-  ['slic_5fto_5fana_5fjob_8',['slic_to_ana_job',['../namespaceslic__to__ana__job.html',1,'']]],
-  ['slic_5fto_5fanamc_5fjob_9',['slic_to_anaMC_job',['../namespaceslic__to__anaMC__job.html',1,'']]],
-  ['slic_5fto_5frecon_5fjob_10',['slic_to_recon_job',['../namespaceslic__to__recon__job.html',1,'']]]
+  ['slic_5fpulser_5fto_5frecon_5fjob_8',['slic_pulser_to_recon_job',['../namespaceslic__pulser__to__recon__job.html',1,'']]],
+  ['slic_5fto_5fana_5fjob_9',['slic_to_ana_job',['../namespaceslic__to__ana__job.html',1,'']]],
+  ['slic_5fto_5fanamc_5fjob_10',['slic_to_anaMC_job',['../namespaceslic__to__anaMC__job.html',1,'']]],
+  ['slic_5fto_5frecon_5fjob_11',['slic_to_recon_job',['../namespaceslic__to__recon__job.html',1,'']]]
 ];

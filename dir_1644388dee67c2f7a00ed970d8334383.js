@@ -14,7 +14,9 @@ var dir_1644388dee67c2f7a00ed970d8334383 =
     [ "help.py", "help_8py.html", "help_8py" ],
     [ "job.py", "job_8py.html", "job_8py" ],
     [ "job_template.py", "job__template_8py.html", "job__template_8py" ],
+    [ "lhe_radiate.py", "lhe__radiate_8py.html", "lhe__radiate_8py" ],
     [ "prepare_merge_jobs.py", "prepare__merge__jobs_8py.html", "prepare__merge__jobs_8py" ],
     [ "run_params.py", "run__params_8py.html", "run__params_8py" ],
+    [ "slice_weights.py", "slice__weights_8py.html", "slice__weights_8py" ],
     [ "tools.py", "tools_8py.html", "tools_8py" ]
 ];

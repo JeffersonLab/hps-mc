@@ -16,5 +16,6 @@ var classhpsmc_1_1tools_1_1SLIC =
     [ "env_script", "classhpsmc_1_1tools_1_1SLIC.html#a148093257009ad5b67fb0caf76285ca4", null ],
     [ "macros", "classhpsmc_1_1tools_1_1SLIC.html#a960130d431b811c507889eb2a13bc302", null ],
     [ "run_number", "classhpsmc_1_1tools_1_1SLIC.html#a22ff01ebc09b017d63f5c99e92e43620", null ],
+    [ "skip_events", "classhpsmc_1_1tools_1_1SLIC.html#a929d203f1b0e6375eacf16ef281732bf", null ],
     [ "slic_dir", "classhpsmc_1_1tools_1_1SLIC.html#a0ec5c35c1376cff461cfa77f9b07461d", null ]
 ];

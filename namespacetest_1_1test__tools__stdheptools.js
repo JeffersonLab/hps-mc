@@ -7,6 +7,7 @@ var namespacetest_1_1test__tools__stdheptools =
     [ "TestDisplaceUni", "classtest_1_1test__tools__stdheptools_1_1TestDisplaceUni.html", "classtest_1_1test__tools__stdheptools_1_1TestDisplaceUni" ],
     [ "TestAddMother", "classtest_1_1test__tools__stdheptools_1_1TestAddMother.html", "classtest_1_1test__tools__stdheptools_1_1TestAddMother" ],
     [ "TestMotherFullTruth", "classtest_1_1test__tools__stdheptools_1_1TestMotherFullTruth.html", "classtest_1_1test__tools__stdheptools_1_1TestMotherFullTruth" ],
+    [ "TestAddLHETruth", "classtest_1_1test__tools__stdheptools_1_1TestAddLHETruth.html", "classtest_1_1test__tools__stdheptools_1_1TestAddLHETruth" ],
     [ "TestMergePoisson", "classtest_1_1test__tools__stdheptools_1_1TestMergePoisson.html", "classtest_1_1test__tools__stdheptools_1_1TestMergePoisson" ],
     [ "TestMergeFiles", "classtest_1_1test__tools__stdheptools_1_1TestMergeFiles.html", "classtest_1_1test__tools__stdheptools_1_1TestMergeFiles" ]
 ];

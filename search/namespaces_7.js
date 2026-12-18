@@ -19,9 +19,11 @@ var searchData=
   ['hpsmc_3a_3ahelp_16',['help',['../namespacehpsmc_1_1help.html',1,'hpsmc']]],
   ['hpsmc_3a_3ajob_17',['job',['../namespacehpsmc_1_1job.html',1,'hpsmc']]],
   ['hpsmc_3a_3ajob_5ftemplate_18',['job_template',['../namespacehpsmc_1_1job__template.html',1,'hpsmc']]],
-  ['hpsmc_3a_3aprepare_5fmerge_5fjobs_19',['prepare_merge_jobs',['../namespacehpsmc_1_1prepare__merge__jobs.html',1,'hpsmc']]],
-  ['hpsmc_3a_3arun_5fparams_20',['run_params',['../namespacehpsmc_1_1run__params.html',1,'hpsmc']]],
-  ['hpsmc_3a_3atools_21',['tools',['../namespacehpsmc_1_1tools.html',1,'hpsmc']]],
-  ['hpstr_5fana_5fjob_22',['hpstr_ana_job',['../namespacehpstr__ana__job.html',1,'']]],
-  ['hpstr_5fjob_23',['hpstr_job',['../namespacehpstr__job.html',1,'']]]
+  ['hpsmc_3a_3alhe_5fradiate_19',['lhe_radiate',['../namespacehpsmc_1_1lhe__radiate.html',1,'hpsmc']]],
+  ['hpsmc_3a_3aprepare_5fmerge_5fjobs_20',['prepare_merge_jobs',['../namespacehpsmc_1_1prepare__merge__jobs.html',1,'hpsmc']]],
+  ['hpsmc_3a_3arun_5fparams_21',['run_params',['../namespacehpsmc_1_1run__params.html',1,'hpsmc']]],
+  ['hpsmc_3a_3aslice_5fweights_22',['slice_weights',['../namespacehpsmc_1_1slice__weights.html',1,'hpsmc']]],
+  ['hpsmc_3a_3atools_23',['tools',['../namespacehpsmc_1_1tools.html',1,'hpsmc']]],
+  ['hpstr_5fana_5fjob_24',['hpstr_ana_job',['../namespacehpstr__ana__job.html',1,'']]],
+  ['hpstr_5fjob_25',['hpstr_job',['../namespacehpstr__job.html',1,'']]]
 ];

@@ -1,6 +1,7 @@
 var classhpsmc_1_1generators_1_1MG =
 [
     [ "__init__", "classhpsmc_1_1generators_1_1MG.html#ab5add20dcd998e611a6f20380f9fae86", null ],
+    [ "apply_run_card_overrides", "classhpsmc_1_1generators_1_1MG.html#a8d25db8b1258eb27eb9fa9f60043cb70", null ],
     [ "cmd_args", "classhpsmc_1_1generators_1_1MG.html#ace89847533ffa77c07a4a1447e85a6ba", null ],
     [ "execute", "classhpsmc_1_1generators_1_1MG.html#a07253cf7370ec88c6ba44459569fb506", null ],
     [ "make_param_card", "classhpsmc_1_1generators_1_1MG.html#a4bd50045307cbc1ff4d965820e336961", null ],
@@ -20,5 +21,6 @@ var classhpsmc_1_1generators_1_1MG =
     [ "mpid", "classhpsmc_1_1generators_1_1MG.html#a4c6513c8414194f55bcc030c137b2b33", null ],
     [ "mrhod", "classhpsmc_1_1generators_1_1MG.html#aa7453e89a3f61dca550431239a072070", null ],
     [ "param_card", "classhpsmc_1_1generators_1_1MG.html#a388e33b4fc329f462cd81c19b94d32af", null ],
-    [ "run_card", "classhpsmc_1_1generators_1_1MG.html#a60848ecad86e58026c8e857602fa4ebc", null ]
+    [ "run_card", "classhpsmc_1_1generators_1_1MG.html#a60848ecad86e58026c8e857602fa4ebc", null ],
+    [ "run_card_overrides", "classhpsmc_1_1generators_1_1MG.html#ab0c575f72f270c326813967ec0eadaaf", null ]
 ];

@@ -228,6 +228,34 @@ var namespaces_dup =
       [ "nevents", "namespacelcio__count__job.html#aec013a013223f05e81214331b289330a", null ],
       [ "output_files", "namespacelcio__count__job.html#a7882aa8b39a47102a13c2630137590d8", null ]
     ] ],
+    [ "lhe_gen_job", "namespacelhe__gen__job.html", [
+      [ "description", "namespacelhe__gen__job.html#a2661f439a4a94ffdcd5e47ae1da0bb1d", null ],
+      [ "mg", "namespacelhe__gen__job.html#adaa4bf1b4d0978fa034ada89161a23c4", null ],
+      [ "process", "namespacelhe__gen__job.html#a21876686982353783e59f222a45e6c6e", null ]
+    ] ],
+    [ "lhe_radiate", "namespacelhe__radiate.html", null ],
+    [ "lhe_to_slic_job", "namespacelhe__to__slic__job.html", [
+      [ "add_lhe_truth", "namespacelhe__to__slic__job.html#afc588aa2a4f9c3cf1ba61c5a2010a7c8", null ],
+      [ "cfg", "namespacelhe__to__slic__job.html#a30774d6a927bef46fdca04610b3aa262", null ],
+      [ "cnv", "namespacelhe__to__slic__job.html#ac2353b13f43ff77203d94b47953aa942", null ],
+      [ "cnv_inputs", "namespacelhe__to__slic__job.html#acd91387c4699a18720905b972b7dc7f3", null ],
+      [ "converter", "namespacelhe__to__slic__job.html#a62c2bcfbaf6d391999298bf98029400f", null ],
+      [ "description", "namespacelhe__to__slic__job.html#a2661f439a4a94ffdcd5e47ae1da0bb1d", null ],
+      [ "inputs", "namespacelhe__to__slic__job.html#afde3b66b6b41bd008469f366fa756e54", null ],
+      [ "lhe_radiation", "namespacelhe__to__slic__job.html#a4c2c6945e9dd2a394a0d9dd9ca98356e", null ],
+      [ "mom", "namespacelhe__to__slic__job.html#a0edfd5bd129fcfa8dc6c9607d04780b7", null ],
+      [ "need_unzip", "namespacelhe__to__slic__job.html#a32a574d68dee019a4424c479415d8047", null ],
+      [ "nevents", "namespacelhe__to__slic__job.html#aec013a013223f05e81214331b289330a", null ],
+      [ "process", "namespacelhe__to__slic__job.html#a21876686982353783e59f222a45e6c6e", null ],
+      [ "PROCESSES", "namespacelhe__to__slic__job.html#a2c265194749a286f20b23c0855e69cfc", null ],
+      [ "rad", "namespacelhe__to__slic__job.html#a612abdce80cf2090a4bd8425c1bff79e", null ],
+      [ "rot", "namespacelhe__to__slic__job.html#a1db2ab3d82c6029ee441423308802a74", null ],
+      [ "seed", "namespacelhe__to__slic__job.html#a8a0876a7a3bd4e06783139518904a598", null ],
+      [ "sim", "namespacelhe__to__slic__job.html#a9ce7d8135916f3d4dcc638c7b8279419", null ],
+      [ "tag", "namespacelhe__to__slic__job.html#a6829f01fb415733eeca8aaed58be41a1", null ],
+      [ "truth", "namespacelhe__to__slic__job.html#a06dc75dfca64d285690b45cbd988348f", null ],
+      [ "unzip", "namespacelhe__to__slic__job.html#ada93bbf7295ab03a07435e4999845526", null ]
+    ] ],
     [ "misalign_job", "namespacemisalign__job.html", [
       [ "construct_det", "namespacemisalign__job.html#a288ec87a8eb5206cc8c34091f394c61b", null ],
       [ "description", "namespacemisalign__job.html#a2661f439a4a94ffdcd5e47ae1da0bb1d", null ],
@@ -285,14 +313,19 @@ var namespaces_dup =
       [ "unzip", "namespacerad__gen__job.html#ada93bbf7295ab03a07435e4999845526", null ]
     ] ],
     [ "rad_lhe_to_slic_job", "namespacerad__lhe__to__slic__job.html", [
+      [ "add_lhe_truth", "namespacerad__lhe__to__slic__job.html#afc588aa2a4f9c3cf1ba61c5a2010a7c8", null ],
       [ "cnv", "namespacerad__lhe__to__slic__job.html#ac2353b13f43ff77203d94b47953aa942", null ],
+      [ "cnv_inputs", "namespacerad__lhe__to__slic__job.html#acd91387c4699a18720905b972b7dc7f3", null ],
       [ "converter", "namespacerad__lhe__to__slic__job.html#a62c2bcfbaf6d391999298bf98029400f", null ],
       [ "description", "namespacerad__lhe__to__slic__job.html#a2661f439a4a94ffdcd5e47ae1da0bb1d", null ],
       [ "inputs", "namespacerad__lhe__to__slic__job.html#afde3b66b6b41bd008469f366fa756e54", null ],
+      [ "lhe_radiation", "namespacerad__lhe__to__slic__job.html#a4c2c6945e9dd2a394a0d9dd9ca98356e", null ],
       [ "mom", "namespacerad__lhe__to__slic__job.html#a0edfd5bd129fcfa8dc6c9607d04780b7", null ],
       [ "nevents", "namespacerad__lhe__to__slic__job.html#aec013a013223f05e81214331b289330a", null ],
+      [ "rad", "namespacerad__lhe__to__slic__job.html#a612abdce80cf2090a4bd8425c1bff79e", null ],
       [ "rot", "namespacerad__lhe__to__slic__job.html#a1db2ab3d82c6029ee441423308802a74", null ],
       [ "slic", "namespacerad__lhe__to__slic__job.html#abaa485babeb1ee67ebdaadec53822fe6", null ],
+      [ "truth", "namespacerad__lhe__to__slic__job.html#a06dc75dfca64d285690b45cbd988348f", null ],
       [ "unzip", "namespacerad__lhe__to__slic__job.html#ada93bbf7295ab03a07435e4999845526", null ]
     ] ],
     [ "readout_recon_job", "namespacereadout__recon__job.html", [
@@ -437,6 +470,28 @@ var namespaces_dup =
       [ "output_names", "namespaceslic__job.html#a97c9be2f89e783b8598fd55e60bd6b6e", null ],
       [ "slic_outs", "namespaceslic__job.html#a2e599b4ba87ed463e8e672e24558a9b6", null ]
     ] ],
+    [ "slic_pulser_to_recon_job", "namespaceslic__pulser__to__recon__job.html", [
+      [ "cnv", "namespaceslic__pulser__to__recon__job.html#ac2353b13f43ff77203d94b47953aa942", null ],
+      [ "count_filter", "namespaceslic__pulser__to__recon__job.html#a8e91f24e8243a86ee91c1ed6600f7606", null ],
+      [ "count_pulser", "namespaceslic__pulser__to__recon__job.html#a09eca22d605dea1eda526496a3adb8fa", null ],
+      [ "count_readout", "namespaceslic__pulser__to__recon__job.html#a5335cc02f651b1d910b2705947ea52bf", null ],
+      [ "count_recon", "namespaceslic__pulser__to__recon__job.html#ae219caee644dd69bd3f281a6de26c5e2", null ],
+      [ "count_space_overlay", "namespaceslic__pulser__to__recon__job.html#a1b0b27a46fdfa8a792d05ac7050e23ab", null ],
+      [ "description", "namespaceslic__pulser__to__recon__job.html#a2661f439a4a94ffdcd5e47ae1da0bb1d", null ],
+      [ "evio_to_lcio", "namespaceslic__pulser__to__recon__job.html#ab789864d4692c3b439fb4ad7136e0d85", null ],
+      [ "filter_events", "namespaceslic__pulser__to__recon__job.html#a6cd7b80f6c647e8c01afbe7c94059d2d", null ],
+      [ "inputs", "namespaceslic__pulser__to__recon__job.html#afde3b66b6b41bd008469f366fa756e54", null ],
+      [ "overlay", "namespaceslic__pulser__to__recon__job.html#ad18735e21b9100cb298ea247556c1868", null ],
+      [ "pulser_file_name", "namespaceslic__pulser__to__recon__job.html#a870d1981bdb4c9fbccbc4716be06ec48", null ],
+      [ "pulser_is_evio", "namespaceslic__pulser__to__recon__job.html#a9d5efa29bcf611decef3758c1e8e52d6", null ],
+      [ "pulser_name", "namespaceslic__pulser__to__recon__job.html#a5e774b7c9cb7a8c85308d6e6cf8d8f47", null ],
+      [ "readout", "namespaceslic__pulser__to__recon__job.html#a1820b9438d6a7ae4a4995bb66c9aa1ab", null ],
+      [ "recon", "namespaceslic__pulser__to__recon__job.html#a6b8c91e3ce53f8874c33b1d8f3a406e1", null ],
+      [ "signal_file_name", "namespaceslic__pulser__to__recon__job.html#afbdcc914096c575778ec4502dc6e9a35", null ],
+      [ "signal_name", "namespaceslic__pulser__to__recon__job.html#a80fb879dcd3844bdeea29ef3601b5cb8", null ],
+      [ "signal_pulser_name", "namespaceslic__pulser__to__recon__job.html#aa679acbbac395fc917849fb6cbc79327", null ],
+      [ "space_overlay", "namespaceslic__pulser__to__recon__job.html#a463e4c2fef687df8ea3aae9e5bf73b78", null ]
+    ] ],
     [ "slic_to_ana_job", "namespaceslic__to__ana__job.html", [
       [ "ana", "namespaceslic__to__ana__job.html#a98913e0a438f1e6376eedaef8541569b", null ],
       [ "base_name", "namespaceslic__to__ana__job.html#a849ea1ba7ab7001753fbc4f99a06b718", null ],
@@ -557,12 +612,17 @@ var namespaces_dup =
       [ "unzip", "namespacetritrig__gen__to__slic__job.html#ada93bbf7295ab03a07435e4999845526", null ]
     ] ],
     [ "tritrig_prep_and_slic_job", "namespacetritrig__prep__and__slic__job.html", [
+      [ "add_lhe_truth", "namespacetritrig__prep__and__slic__job.html#afc588aa2a4f9c3cf1ba61c5a2010a7c8", null ],
       [ "cnv", "namespacetritrig__prep__and__slic__job.html#ac2353b13f43ff77203d94b47953aa942", null ],
+      [ "cnv_inputs", "namespacetritrig__prep__and__slic__job.html#acd91387c4699a18720905b972b7dc7f3", null ],
       [ "description", "namespacetritrig__prep__and__slic__job.html#a2661f439a4a94ffdcd5e47ae1da0bb1d", null ],
       [ "inputs", "namespacetritrig__prep__and__slic__job.html#afde3b66b6b41bd008469f366fa756e54", null ],
+      [ "lhe_radiation", "namespacetritrig__prep__and__slic__job.html#a4c2c6945e9dd2a394a0d9dd9ca98356e", null ],
       [ "mom", "namespacetritrig__prep__and__slic__job.html#a0edfd5bd129fcfa8dc6c9607d04780b7", null ],
+      [ "rad", "namespacetritrig__prep__and__slic__job.html#a612abdce80cf2090a4bd8425c1bff79e", null ],
       [ "rot", "namespacetritrig__prep__and__slic__job.html#a1db2ab3d82c6029ee441423308802a74", null ],
       [ "slic", "namespacetritrig__prep__and__slic__job.html#abaa485babeb1ee67ebdaadec53822fe6", null ],
+      [ "truth", "namespacetritrig__prep__and__slic__job.html#a06dc75dfca64d285690b45cbd988348f", null ],
       [ "unzip", "namespacetritrig__prep__and__slic__job.html#ada93bbf7295ab03a07435e4999845526", null ]
     ] ],
     [ "tritrig_pulser_gen_to_recon_job", "namespacetritrig__pulser__gen__to__recon__job.html", [
@@ -647,6 +707,22 @@ var namespaces_dup =
       [ "nevents", "namespacewab__gen__to__slic__job.html#a5209ed8d981dc170e77bea159c5bbe48", null ],
       [ "rot", "namespacewab__gen__to__slic__job.html#a1db2ab3d82c6029ee441423308802a74", null ],
       [ "slic", "namespacewab__gen__to__slic__job.html#abaa485babeb1ee67ebdaadec53822fe6", null ]
+    ] ],
+    [ "wab_lhe_to_slic_job", "namespacewab__lhe__to__slic__job.html", [
+      [ "add_lhe_truth", "namespacewab__lhe__to__slic__job.html#afc588aa2a4f9c3cf1ba61c5a2010a7c8", null ],
+      [ "cnv", "namespacewab__lhe__to__slic__job.html#ac2353b13f43ff77203d94b47953aa942", null ],
+      [ "cnv_inputs", "namespacewab__lhe__to__slic__job.html#acd91387c4699a18720905b972b7dc7f3", null ],
+      [ "converter", "namespacewab__lhe__to__slic__job.html#a62c2bcfbaf6d391999298bf98029400f", null ],
+      [ "description", "namespacewab__lhe__to__slic__job.html#a2661f439a4a94ffdcd5e47ae1da0bb1d", null ],
+      [ "inputs", "namespacewab__lhe__to__slic__job.html#afde3b66b6b41bd008469f366fa756e54", null ],
+      [ "lhe_radiation", "namespacewab__lhe__to__slic__job.html#a4c2c6945e9dd2a394a0d9dd9ca98356e", null ],
+      [ "mom", "namespacewab__lhe__to__slic__job.html#a0edfd5bd129fcfa8dc6c9607d04780b7", null ],
+      [ "nevents", "namespacewab__lhe__to__slic__job.html#aec013a013223f05e81214331b289330a", null ],
+      [ "rad", "namespacewab__lhe__to__slic__job.html#a612abdce80cf2090a4bd8425c1bff79e", null ],
+      [ "rot", "namespacewab__lhe__to__slic__job.html#a1db2ab3d82c6029ee441423308802a74", null ],
+      [ "slic", "namespacewab__lhe__to__slic__job.html#abaa485babeb1ee67ebdaadec53822fe6", null ],
+      [ "truth", "namespacewab__lhe__to__slic__job.html#a06dc75dfca64d285690b45cbd988348f", null ],
+      [ "unzip", "namespacewab__lhe__to__slic__job.html#ada93bbf7295ab03a07435e4999845526", null ]
     ] ],
     [ "wab_pulser_gen_to_recon_job", "namespacewab__pulser__gen__to__recon__job.html", [
       [ "cnv", "namespacewab__pulser__gen__to__recon__job.html#ac2353b13f43ff77203d94b47953aa942", null ],

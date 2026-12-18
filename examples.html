@@ -120,10 +120,36 @@ $(function(){initNavTree('examples.html','',''); });
 <td class="markdownTableBodyNone">bh_pulser_gen_to_recon  </td><td class="markdownTableBodyNone">Bethe-Heitler + pulser overlay, 2021  </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">fee_gen_to_recon  </td><td class="markdownTableBodyNone">FEE (example json: 2019)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">lhe_gen  </td><td class="markdownTableBodyNone">RAD, pair mass &gt;= 200 MeV slice, 2021 (stage 1 of 3)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">lhe_to_slic  </td><td class="markdownTableBodyNone">RAD LHE -&gt; SLIC, LHE truth + radiation, 2021 (stage 2)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">slic_pulser_to_recon  </td><td class="markdownTableBodyNone">SLIC -&gt; pulser overlay -&gt; recon -&gt; hpstr, 2021 (stage 3)  </td></tr>
 </table>
 <p>Run one with: </p><pre class="fragment">cd examples/tritrig_gen_to_recon
 hps-mc-job run tritrig_gen_to_recon job.json
 </pre><p>For the pulser jobs, set <span class="tt">pulser_file</span> in <span class="tt">job.json</span> to a pulser-data LCIO file first. The older examples are in <span class="tt">examples/archive</span>.</p>
+<h3 class="doxsection"><a class="anchor" id="massslices"></a>
+Mass-sliced samples (staged)</h3>
+<p><span class="tt">lhe_gen</span>, <span class="tt">lhe_to_slic</span> and <span class="tt">slic_pulser_to_recon</span> run the chain in three jobs, so the LHE and SLIC files can be reused and each stage sized separately. They were used for the 2021 tritrig/WAB/RAD productions at 3.74 GeV (run 14272) and 1.92 GeV (run 14629). The examples form one chain (each reads the previous one's output): </p><pre class="fragment">cd examples/lhe_gen &amp;&amp; hps-mc-job run lhe_gen job.json
+cd ../lhe_to_slic &amp;&amp; hps-mc-job run lhe_to_slic job.json
+cd ../slic_pulser_to_recon &amp;&amp; hps-mc-job run slic_pulser_to_recon job.json   # set the pulser file first
+</pre><p><b>Slicing.</b> The optional MadGraph job parameter <span class="tt">run_card_overrides</span> replaces run-card values (an unknown name is an error), e.g. <span class="tt">{"mmaxeemin": 0.2}</span> for pair mass &gt;= 200 MeV. All slicing parameters are off by default.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">process  </th><th class="markdownTableHeadNone">slicing variable s (GeV)  </th><th class="markdownTableHeadNone">run-card parameters  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">RAD  </td><td class="markdownTableBodyNone">max(m(e+e-), m(e+mu-)); the mu- stands in for the recoil e-  </td><td class="markdownTableBodyNone"><span class="tt">mmaxeemin</span>, <span class="tt">mmaxeemax</span>, <span class="tt">esummaxmin</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">tritrig  </td><td class="markdownTableBodyNone">max(m(e+e-_1), m(e+e-_2))  </td><td class="markdownTableBodyNone"><span class="tt">mmaxeemin</span>, <span class="tt">mmaxeemax</span>, <span class="tt">esummaxmin</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">WAB  </td><td class="markdownTableBodyNone">m(e-, gamma)  </td><td class="markdownTableBodyNone"><span class="tt">mmff</span>, <span class="tt">mmffmax</span>  </td></tr>
+</table>
+<p>s bounds the reconstructed V0 mass whichever e- the V0 uses. <span class="tt">esummaxmin</span> is a minimum on the largest e+ pair energy sum. A maximum of <span class="tt">-1</span> means no upper limit. The run cards are chosen by <span class="tt">run_params</span> (<span class="tt">Cards/run_card_&lt;run_params&gt;.dat</span>, e.g. <span class="tt">3pt74</span>, <span class="tt">1pt92</span>).</p>
+<p><b>Truth and radiation (<span class="tt">lhe_to_slic</span>).</b> <span class="tt">"add_lhe_truth": true</span> keeps the generated particles in the event record as generator-status-3 copies, which the weights need. <span class="tt">"lhe_radiation": true</span> adds the QED radiation missing from the tree-level LHE (<span class="tt"><a class="el" href="namespacehpsmc_1_1lhe__radiate.html">hpsmc.lhe_radiate</a></span>; set <span class="tt">lhe_radiation</span> to a dict to change its options). For 2021 at 1.92 GeV (8 um target) give the target in radiation lengths, <span class="tt">{"target_x0": 0.002283}</span>; the default is 20 um W.</p>
+<p><b>Combining slices.</b> Slices may overlap (e.g. an inclusive sample plus s &gt;= 100 and s &gt;= 200 MeV). Weight every event by its truth s, not by the file it came from: <span class="tt">hps-mc-slice-weights</span> computes the luminosity of each piece from a manifest of the files you processed and the weight w(s) = 1 / (sum of the luminosities of the pieces with lo &lt;= s). Use the number of generated events behind each file, not the ntuple entries. Events without generator truth cannot be weighted correctly; count them and treat them explicitly. In Python: <span class="tt"><a class="el" href="namespacehpsmc_1_1slice__weights.html">hpsmc.slice_weights</a></span>.</p>
+<p><b>Pulser overlay.</b> <span class="tt">slic_pulser_to_recon</span> takes one pulser-data file per job and stops if it runs out of overlay events, so use a pulser file with more events than pass the hodoscope/ECal filter (one SLIC file of 10k tritrig events gives about 1600 at 1.92 GeV).</p>
 <h3 class="doxsection"><a class="anchor" id="params"></a>
 Job parameters</h3>
 <p>Each job in hps-mc is run with a <span class="tt">job.json</span> parameter list. These configuration files contain several parameters, the most common of which are explained below.</p>

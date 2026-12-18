@@ -51,5 +51,6 @@ var dir_4976ec2ba9d363cb29790fe6cf124a48 =
     [ "wab_gen_mg4_job.py", "wab__gen__mg4__job_8py.html", "wab__gen__mg4__job_8py" ],
     [ "wab_gen_mg5_job.py", "wab__gen__mg5__job_8py.html", "wab__gen__mg5__job_8py" ],
     [ "wab_gen_sample_job.py", "python_2jobs_2archive_2wab__gen__sample__job_8py.html", "python_2jobs_2archive_2wab__gen__sample__job_8py" ],
-    [ "wab_gen_to_slic_job.py", "wab__gen__to__slic__job_8py.html", "wab__gen__to__slic__job_8py" ]
+    [ "wab_gen_to_slic_job.py", "wab__gen__to__slic__job_8py.html", "wab__gen__to__slic__job_8py" ],
+    [ "wab_lhe_to_slic_job.py", "wab__lhe__to__slic__job_8py.html", "wab__lhe__to__slic__job_8py" ]
 ];

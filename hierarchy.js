@@ -56,6 +56,7 @@ var hierarchy =
           [ "LCIOMerge", "classhpsmc_1_1tools_1_1LCIOMerge.html", null ]
         ] ],
         [ "LHECount", "classhpsmc_1_1tools_1_1LHECount.html", null ],
+        [ "LHERadiate", "classhpsmc_1_1tools_1_1LHERadiate.html", null ],
         [ "MergeROOT", "classhpsmc_1_1tools_1_1MergeROOT.html", null ],
         [ "MoveFiles", "classhpsmc_1_1tools_1_1MoveFiles.html", null ],
         [ "ProcessMiniDst", "classhpsmc_1_1tools_1_1ProcessMiniDst.html", null ],
@@ -63,6 +64,7 @@ var hierarchy =
         [ "SQLiteProc", "classhpsmc_1_1tools_1_1SQLiteProc.html", null ],
         [ "StdHepCount", "classhpsmc_1_1tools_1_1StdHepCount.html", null ],
         [ "StdHepTool", "classhpsmc_1_1tools_1_1StdHepTool.html", [
+          [ "AddLHETruth", "classhpsmc_1_1tools_1_1AddLHETruth.html", null ],
           [ "AddMother", "classhpsmc_1_1tools_1_1AddMother.html", null ],
           [ "AddMotherFullTruth", "classhpsmc_1_1tools_1_1AddMotherFullTruth.html", null ],
           [ "BeamCoords", "classhpsmc_1_1tools_1_1BeamCoords.html", null ],
@@ -83,6 +85,7 @@ var hierarchy =
     [ "Parameter", "classhpsmc_1_1alignment_1_1__parameter_1_1Parameter.html", null ],
     [ "Pattern", "classhpsmc_1_1alignment_1_1__pattern_1_1Pattern.html", null ],
     [ "RunParameters", "classhpsmc_1_1run__params_1_1RunParameters.html", null ],
+    [ "SliceNorm", "classhpsmc_1_1slice__weights_1_1SliceNorm.html", null ],
     [ "stdhep_entry", "structstdhep__entry.html", null ],
     [ "stdhep_event", "structstdhep__event.html", null ],
     [ "TestCase", null, [
@@ -93,12 +96,15 @@ var hierarchy =
       [ "test_MG", "classtest_1_1test__generators_1_1test__MG.html", null ],
       [ "test_MG4", "classtest_1_1test__generators_1_1test__MG4.html", null ],
       [ "test_MG5", "classtest_1_1test__generators_1_1test__MG5.html", null ],
+      [ "test_MG_run_card", "classtest_1_1test__generators_1_1test__MG__run__card.html", null ],
       [ "TestJob", "classtest_1_1test__job_1_1TestJob.html", null ],
       [ "TestJobConfig", "classtest_1_1test__job_1_1TestJobConfig.html", null ],
       [ "TestJobScriptDatabase", "classtest_1_1test__job_1_1TestJobScriptDatabase.html", null ],
       [ "TestJobStore", "classtest_1_1test__job_1_1TestJobStore.html", null ],
+      [ "TestLHERadiate", "classtest_1_1test__lhe__radiate_1_1TestLHERadiate.html", null ],
       [ "TestParameterPatterns", "classtest_1_1test__parameter__patterns_1_1TestParameterPatterns.html", null ],
       [ "TestRunParams", "classtest_1_1test__run__params_1_1TestRunParams.html", null ],
+      [ "TestSliceWeights", "classtest_1_1test__slice__weights_1_1TestSliceWeights.html", null ],
       [ "TestHPSTR", "classtest_1_1test__tools__hpstr_1_1TestHPSTR.html", null ],
       [ "TestEvioToLcio", "classtest_1_1test__tools__javatools_1_1TestEvioToLcio.html", null ],
       [ "TestExtractEventsWithHitAtHodoEcal", "classtest_1_1test__tools__javatools_1_1TestExtractEventsWithHitAtHodoEcal.html", null ],
@@ -115,6 +121,7 @@ var hierarchy =
       [ "TestSimBase", "classtest_1_1test__tools__sim_1_1TestSimBase.html", null ],
       [ "TestSLIC", "classtest_1_1test__tools__slic_1_1TestSLIC.html", null ],
       [ "TestStdHepCount", "classtest_1_1test__tools__stdhepcount_1_1TestStdHepCount.html", null ],
+      [ "TestAddLHETruth", "classtest_1_1test__tools__stdheptools_1_1TestAddLHETruth.html", null ],
       [ "TestAddMother", "classtest_1_1test__tools__stdheptools_1_1TestAddMother.html", null ],
       [ "TestBeamCoords", "classtest_1_1test__tools__stdheptools_1_1TestBeamCoords.html", null ],
       [ "TestDisplaceTime", "classtest_1_1test__tools__stdheptools_1_1TestDisplaceTime.html", null ],
@@ -123,6 +130,7 @@ var hierarchy =
       [ "TestMergePoisson", "classtest_1_1test__tools__stdheptools_1_1TestMergePoisson.html", null ],
       [ "TestMotherFullTruth", "classtest_1_1test__tools__stdheptools_1_1TestMotherFullTruth.html", null ],
       [ "TestRandomSample", "classtest_1_1test__tools__stdheptools_1_1TestRandomSample.html", null ],
-      [ "TestStdHepTools", "classtest_1_1test__tools__stdheptools_1_1TestStdHepTools.html", null ]
+      [ "TestStdHepTools", "classtest_1_1test__tools__stdheptools_1_1TestStdHepTools.html", null ],
+      [ "TestUnzip", "classtest_1_1test__tools__unzip_1_1TestUnzip.html", null ]
     ] ]
 ];
