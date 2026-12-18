@@ -1490,7 +1490,8 @@ class ExtractEventsWithHitAtHodoEcal(JavaTool):
 
 class Unzip(Component):
     """!
-    Unzip the input files to outputs.
+    Unzip the input files to outputs. Inputs that are not gzip-compressed (e.g. a plain .lhe) are copied unchanged,
+    so a job can take either a .lhe.gz or a .lhe file.
     """
 
     def __init__(self, **kwargs):
@@ -1502,16 +1503,26 @@ class Unzip(Component):
             return self.outputs
         return [os.path.splitext(i)[0] for i in self.input_files()]
 
+    @staticmethod
+    def is_gzip(path):
+        """! True if the file starts with the gzip magic bytes."""
+        with open(path, "rb") as f:
+            return f.read(2) == b"\x1f\x8b"
+
     def execute(self, log_out, log_err):
         """! Execute Unzip component."""
         for i in range(0, len(self.input_files())):
             inputfile = self.input_files()[i]
             outputfile = self.output_files()[i]
-            with gzip.open(inputfile, "rb") as in_file, open(
-                outputfile, "wb"
-            ) as out_file:
-                shutil.copyfileobj(in_file, out_file)
+            if self.is_gzip(inputfile):
+                with gzip.open(inputfile, "rb") as in_file, open(outputfile, "wb") as out_file:
+                    shutil.copyfileobj(in_file, out_file)
                 self.logger.debug("Unzipped '%s' to '%s'" % (inputfile, outputfile))
+            elif os.path.exists(outputfile) and os.path.samefile(inputfile, outputfile):
+                self.logger.debug("'%s' is not compressed and already in place" % inputfile)
+            else:
+                shutil.copyfile(inputfile, outputfile)
+                self.logger.debug("Copied uncompressed '%s' to '%s'" % (inputfile, outputfile))
         return 0
 
 
